@@ -9,29 +9,15 @@ every build with the stats Path of Building calculated for it. Account and chara
 
 ## Contents
 
-| Game | League | Snapshot | Builds | Usable |
-|---|---|---|---:|---:|
-| Path of Exile 2 | Conquerors of Wraeclast | `hour-6` | 565 | 543 |
-| | | `hour-12` | 576 | 554 |
-| | | `hour-18` | 576 | 556 |
-| | | `day-1` | 576 | 546 |
-| | | `day-2` | 584 | 550 |
-| | | `day-3` | 562 | 553 |
-| | Forbidden Rites | `day-1` | 357 | 357 |
-| | | `week-1` | 368 | 359 |
-| | | `2026-09-17` | 368 | 362 |
-| Path of Exile 1 | Covens | `day-1` | 336 | 334 |
-| | | `day-2` | 336 | 331 |
-| | | `2026-11-25` | 336 | 331 |
-| | Allflame | `2026-09-27` | 336 | 327 |
-| **Total** | | | **5,876** | **5,703** |
+| Game | League | Snapshots | Builds |
+|---|---|---|---:|
+| Path of Exile 2 | Conquerors of Wraeclast | `hour-6`, `hour-12`, `hour-18`, `day-1`, `day-2`, `day-3` | 3,439 |
+| Path of Exile 2 | Forbidden Rites | `day-1`, `week-1`, `2026-09-17` | 1,093 |
+| Path of Exile 1 | Covens | `day-1`, `day-2`, `2026-11-25` | 1,008 |
+| Path of Exile 1 | Allflame | `2026-09-27` | 336 |
 
-Each snapshot holds the highest-ranked characters of every ascendancy at one point in a league: about half
-Softcore, a quarter Hardcore and a quarter Solo Self-Found. A snapshot named `hour-6`, `day-1` or `week-1` was
-taken that long after the league started. A snapshot named by a date was taken on that date. One character can
-appear in more than one snapshot.
-
-A build is usable when it has no `flags` and is not a duplicate.
+A snapshot holds the top ladder characters of every ascendancy at one moment in the league. Its name says when it
+was taken: `day-1` means one day after the league started, and `2026-09-17` means on that date.
 
 ## Layout
 
@@ -67,7 +53,8 @@ Each file in `builds/` is a standard Path of Building build file, in the same fo
 | `duplicateOf` | `id` of an identical build in the same snapshot, or `null` |
 | `nearDuplicateOf` | `id` of an almost identical build in the same snapshot, or `null` |
 
-For example, to list the usable Lich builds of one snapshot with [jq](https://jqlang.org):
+A build is usable for testing when it has no `flags` and no `duplicateOf`. For example, to list the usable Lich
+builds of one snapshot with [jq](https://jqlang.org):
 
 ```sh
 jq -r '.builds[] | select(.ascendancy == "Lich" and (.flags | length) == 0 and .duplicateOf == null)
