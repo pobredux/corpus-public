@@ -17,3 +17,8 @@ Path of Building builds of Path of Exile 2 and Path of Exile 1 ladder characters
 
 The stats in `index.json` come from Path of Building. `flags` marks builds that are not usable for testing, such
 as `no-dps`. `duplicateOf` and `nearDuplicateOf` point to another build in the same snapshot.
+
+## License
+
+[CC BY 4.0](LICENSE). Use, share and change it freely. Credit it as
+"PoB Redux build corpus (https://github.com/pobredux/corpus-public)".
