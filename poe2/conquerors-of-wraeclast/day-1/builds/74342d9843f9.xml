@@ -24,6 +24,7 @@
 		<PlayerStat stat="LifePerSecondCost" value="0"/>
 		<PlayerStat stat="LifePercentPerSecondCost" value="0"/>
 		<PlayerStat stat="ESCost" value="0"/>
+		<PlayerStat stat="ESPercentCost" value="0"/>
 		<PlayerStat stat="ESPerSecondCost" value="0"/>
 		<PlayerStat stat="ESPercentPerSecondCost" value="0"/>
 		<PlayerStat stat="WardCost" value="0"/>
@@ -154,6 +155,7 @@
 		<Section collapsed="true" id="Flasks" subsection="ManaFlasks"/>
 		<Section collapsed="true" id="Flasks" subsection="Charms"/>
 		<Section collapsed="true" id="Rage" subsection="Rage"/>
+		<Section collapsed="true" id="Darkness" subsection="Darkness"/>
 		<Section collapsed="true" id="Charges" subsection="Charges"/>
 		<Section collapsed="true" id="Charges" subsection="Endurance"/>
 		<Section collapsed="true" id="Charges" subsection="Frenzy"/>
@@ -181,15 +183,6 @@
 			<Input boolean="true" name="conditionMoving"/>
 			<Input name="multiplierNearbyEnemies" number="1"/>
 			<Input name="multiplierNearbyRareOrUniqueEnemies" number="1"/>
-			<Input boolean="false" name="questAct 1ClearfellBeira"/>
-			<Input boolean="false" name="questAct 1FreythornKing In The Mists"/>
-			<Input boolean="false" name="questAct 1Ogham ManorCandlemass"/>
-			<Input boolean="false" name="questAct 2Spires of DesharSisters of Garukhan Shrine"/>
-			<Input boolean="false" name="questAct 3Azak BogIgnagduk"/>
-			<Input boolean="false" name="questAct 3Jiquani&apos;s MachinariumBlackjaw"/>
-			<Input boolean="false" name="questAct 4Eye of HinekoraSilent Hall"/>
-			<Input boolean="false" name="questInterlude 2Khari CrossingMolten Shrine"/>
-			<Input boolean="false" name="questInterlude 3Kriar VillageLythara"/>
 			<Placeholder name="ChillStacks" number="1"/>
 			<Placeholder name="ScorchStacks" number="1"/>
 			<Placeholder name="ShockStacks" number="1"/>
@@ -217,10 +210,16 @@
 			<Placeholder name="enemyLightningResist" number="50"/>
 			<Placeholder name="enemyPhysicalDamage" number="965"/>
 			<Placeholder name="enemySpeed" number="700"/>
+			<Placeholder name="energyShieldHeldPercent" number="100"/>
+			<Placeholder name="lifeHeldPercent" number="100"/>
+			<Placeholder name="manaHeldPercent" number="100"/>
 			<Placeholder name="monsterPower" number="20"/>
 			<Placeholder name="multiplierCurrentEnergyShield" number="100"/>
+			<Placeholder name="multiplierDarkWhisper" number="10"/>
 			<Placeholder name="multiplierDifferentAmmoFired" number="1"/>
 			<Placeholder name="multiplierDifferentGrenadeFired" number="1"/>
+			<Placeholder name="multiplierLeviathanScale" number="10"/>
+			<Placeholder name="multiplierSacrificialFlame" number="3"/>
 			<Placeholder name="multiplierStunnedRecently" number="1"/>
 			<Placeholder name="multiplierWarcryUsedRecently" number="1"/>
 			<Placeholder name="multiplierWitheredStackCountSelf" number="10"/>
@@ -503,6 +502,9 @@ Allies in your Presence have 18% increased Cast Speed
 			<Slot active="true" itemId="6" itemPbURL="" name="Charm 1"/>
 			<Slot active="true" itemId="0" itemPbURL="" name="Charm 2"/>
 			<Slot active="true" itemId="0" itemPbURL="" name="Charm 3"/>
+			<Slot itemId="0" itemPbURL="" name="Charm 4"/>
+			<Slot itemId="0" itemPbURL="" name="Charm 5"/>
+			<Slot itemId="0" itemPbURL="" name="Charm 6"/>
 			<Slot active="true" itemId="12" itemPbURL="" name="Flask 1"/>
 			<Slot active="true" itemId="5" itemPbURL="" name="Flask 2"/>
 			<Slot itemId="0" itemPbURL="" name="Arm 1"/>
@@ -523,24 +525,21 @@ Allies in your Presence have 18% increased Cast Speed
 		
 	</Notes>
 	<Party ShowAdvanceTools="false" append="false" destination="All"/>
-	<Skills activeSkillSet="1" defaultGemLevel="normalMaximum" defaultGemQuality="0" showLegacyGems="false" showSupportGemTypes="ALL" sortGemsByDPS="true" sortGemsByDPSField="CombinedDPS">
+	<Skills activeSkillSet="1" defaultGemLevel="normalMaximum" defaultGemQuality="0" lastSocketGroupId="3" showLegacyGems="false" showSupportGemTypes="ALL" sortGemsByDPS="true" sortGemsByDPSField="CombinedDPS">
 		<SkillSet id="1">
-			<Skill enabled="true" includeInFullDPS="false" label="" mainActiveSkill="1" mainActiveSkillCalcs="1" set1="true" set2="false" set3="false" slot="Weapon 1" source="Item:13:Sorrow Smasher, Shrine Sceptre">
+			<Skill enabled="true" id="1" includeInFullDPS="false" label="" mainActiveSkill="1" mainActiveSkillCalcs="1" set1="true" set2="false" set3="false" slot="Weapon 1" source="Item:13:Sorrow Smasher, Shrine Sceptre">
 				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gems/SkillGemPurityOfLightning" level="12" nameSpec="Purity of Lightning" quality="0" skillId="PurityOfLightningPlayer" statSetIndex="nil" statSetIndexCalcs="nil" variantId="PurityOfLightning"/>
 			</Skill>
-			<Skill enabled="true" includeInFullDPS="false" label="" mainActiveSkill="1" mainActiveSkillCalcs="1" set1="true" set2="false" set3="false" slot="Weapon 2" source="Item:10:Bramble Span, Rampart Tower Shield">
-				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gem/SkillGemShieldBlock" level="1" nameSpec="Raise Shield" quality="0" skillId="ShieldBlockPlayer" statSetIndex="nil" statSetIndexCalcs="nil" variantId="ShieldBlock"/>
+			<Skill enabled="true" id="2" includeInFullDPS="false" label="" mainActiveSkill="1" mainActiveSkillCalcs="1" set1="true" set2="false" set3="false" slot="Weapon 2" source="Default Attack">
+				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gem/SkillGemShieldBlock" level="16" nameSpec="Raise Shield" quality="0" skillId="ShieldBlockPlayer" statSetIndex="nil" statSetIndexCalcs="nil" variantId="ShieldBlock"/>
 			</Skill>
-			<Skill enabled="true" includeInFullDPS="false" label="" mainActiveSkill="1" mainActiveSkillCalcs="1" set1="true" set2="true" set3="true">
+			<Skill enabled="true" id="3" includeInFullDPS="false" label="" mainActiveSkill="1" mainActiveSkillCalcs="1" set1="true" set2="true" set3="true">
 				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gems/SkillGemLightningArrow" level="1" nameSpec="Lightning Arrow" quality="0" skillId="LightningArrowPlayer" statSetIndex="nil" statSetIndexCalcs="nil" variantId="LightningArrow"/>
-			</Skill>
-			<Skill enabled="true" includeInFullDPS="nil" label="" mainActiveSkill="1" mainActiveSkillCalcs="1" set1="true" set2="false" set3="false" slot="Weapon 2" source="Default Attack">
-				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gem/SkillGemShieldBlock" level="16" nameSpec="Raise Shield" quality="0" skillId="ShieldBlockPlayer" variantId="ShieldBlock"/>
 			</Skill>
 		</SkillSet>
 	</Skills>
 	<Tree activeSpec="1">
-		<Spec ascendClassId="0" ascendancyInternalId="" campaignRewards="true" classId="2" classInternalId="2" masteryEffects="" nodes="1140,10305,10909,13411,13828,14761,15507,15975,16460,16489,17366,18970,20831,21336,24825,25374,28510,28556,29361,29479,29843,31903,34136,35265,35987,38143,38779,38876,43746,44605,44836,45215,45586,45969,47150,48198,48401,48670,50459,51299,53589,56651,56910,59881,61312,61490,62984" secondaryAscendClassId="nil" treeVersion="1_0">
+		<Spec ascendClassId="0" ascendancyInternalId="" classId="2" classInternalId="2" masteryEffects="" nodes="1140,10305,10909,13411,13828,14761,15507,15975,16460,16489,17366,18970,20831,21336,24825,25374,28510,28556,29361,29479,29843,31903,34136,35265,35987,38143,38779,38876,43746,44605,44836,45215,45586,45969,47150,48198,48401,48670,50459,51299,53589,56651,56910,59881,61312,61490,62984" secondaryAscendClassId="nil" treeVersion="1_0">
 			<URL>
 				https://www.pathofexile.com/passive-skill-tree/AAAABgIALgR0KEEqnTRjNgQ5qTyTPmdATEBpQ9ZKGlFfU1hg-WMeb15vjHKxcyd0k3yfhViJwYyTlP-Xe5fcquKuPa8ksJ-yErORuC68Rr0Rvh7IY9FV3UveTunp74DwMvYIAAA=
 			</URL>

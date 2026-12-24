@@ -27,6 +27,7 @@
 		<PlayerStat stat="LifePerSecondCost" value="0"/>
 		<PlayerStat stat="LifePercentPerSecondCost" value="0"/>
 		<PlayerStat stat="ESCost" value="0"/>
+		<PlayerStat stat="ESPercentCost" value="0"/>
 		<PlayerStat stat="ESPerSecondCost" value="0"/>
 		<PlayerStat stat="ESPercentPerSecondCost" value="0"/>
 		<PlayerStat stat="WardCost" value="0"/>
@@ -48,8 +49,8 @@
 		<PlayerStat stat="FireMaximumHitTaken" value="741"/>
 		<PlayerStat stat="ColdMaximumHitTaken" value="696"/>
 		<PlayerStat stat="ChaosMaximumHitTaken" value="601"/>
-		<PlayerStat stat="Darkness" value="0"/>
-		<PlayerStat stat="ReservedDarkness" value="0"/>
+		<PlayerStat stat="Nightguard" value="0"/>
+		<PlayerStat stat="ReservedNightguard" value="0"/>
 		<PlayerStat stat="Spirit" value="127"/>
 		<PlayerStat stat="SpiritUnreserved" value="78"/>
 		<PlayerStat stat="SpiritUnreservedPercent" value="61.417322834646"/>
@@ -159,6 +160,7 @@
 		<Section collapsed="true" id="Flasks" subsection="ManaFlasks"/>
 		<Section collapsed="true" id="Flasks" subsection="Charms"/>
 		<Section collapsed="true" id="Rage" subsection="Rage"/>
+		<Section collapsed="true" id="Darkness" subsection="Darkness"/>
 		<Section collapsed="true" id="Charges" subsection="Charges"/>
 		<Section collapsed="true" id="Charges" subsection="Endurance"/>
 		<Section collapsed="true" id="Charges" subsection="Frenzy"/>
@@ -186,15 +188,6 @@
 			<Input boolean="true" name="conditionEnemyIgnited"/>
 			<Input name="multiplierNearbyEnemies" number="1"/>
 			<Input name="multiplierNearbyRareOrUniqueEnemies" number="1"/>
-			<Input boolean="false" name="questAct 1ClearfellBeira"/>
-			<Input boolean="false" name="questAct 1FreythornKing In The Mists"/>
-			<Input boolean="false" name="questAct 1Ogham ManorCandlemass"/>
-			<Input boolean="false" name="questAct 2Spires of DesharSisters of Garukhan Shrine"/>
-			<Input boolean="false" name="questAct 3Azak BogIgnagduk"/>
-			<Input boolean="false" name="questAct 3Jiquani&apos;s MachinariumBlackjaw"/>
-			<Input boolean="false" name="questAct 4Eye of HinekoraSilent Hall"/>
-			<Input boolean="false" name="questInterlude 2Khari CrossingMolten Shrine"/>
-			<Input boolean="false" name="questInterlude 3Kriar VillageLythara"/>
 			<Placeholder name="ChillStacks" number="1"/>
 			<Placeholder name="ScorchStacks" number="1"/>
 			<Placeholder name="ShockStacks" number="1"/>
@@ -222,10 +215,16 @@
 			<Placeholder name="enemyLightningResist" number="50"/>
 			<Placeholder name="enemyPhysicalDamage" number="965"/>
 			<Placeholder name="enemySpeed" number="700"/>
+			<Placeholder name="energyShieldHeldPercent" number="100"/>
+			<Placeholder name="lifeHeldPercent" number="100"/>
+			<Placeholder name="manaHeldPercent" number="100"/>
 			<Placeholder name="monsterPower" number="20"/>
 			<Placeholder name="multiplierCurrentEnergyShield" number="100"/>
+			<Placeholder name="multiplierDarkWhisper" number="10"/>
 			<Placeholder name="multiplierDifferentAmmoFired" number="1"/>
 			<Placeholder name="multiplierDifferentGrenadeFired" number="1"/>
+			<Placeholder name="multiplierLeviathanScale" number="10"/>
+			<Placeholder name="multiplierSacrificialFlame" number="3"/>
 			<Placeholder name="multiplierStunnedRecently" number="1"/>
 			<Placeholder name="multiplierWarcryUsedRecently" number="1"/>
 			<Placeholder name="multiplierWitheredStackCountSelf" number="10"/>
@@ -528,6 +527,9 @@ Implicits: 0
 			<Slot active="true" itemId="4" itemPbURL="" name="Charm 1"/>
 			<Slot active="true" itemId="0" itemPbURL="" name="Charm 2"/>
 			<Slot active="true" itemId="0" itemPbURL="" name="Charm 3"/>
+			<Slot itemId="0" itemPbURL="" name="Charm 4"/>
+			<Slot itemId="0" itemPbURL="" name="Charm 5"/>
+			<Slot itemId="0" itemPbURL="" name="Charm 6"/>
 			<Slot active="true" itemId="14" itemPbURL="" name="Flask 1"/>
 			<Slot active="true" itemId="10" itemPbURL="" name="Flask 2"/>
 			<Slot itemId="0" itemPbURL="" name="Arm 1"/>
@@ -548,47 +550,44 @@ Implicits: 0
 		
 	</Notes>
 	<Party ShowAdvanceTools="false" append="false" destination="All"/>
-	<Skills activeSkillSet="1" defaultGemLevel="normalMaximum" defaultGemQuality="0" showLegacyGems="false" showSupportGemTypes="ALL" sortGemsByDPS="true" sortGemsByDPSField="CombinedDPS">
+	<Skills activeSkillSet="1" defaultGemLevel="normalMaximum" defaultGemQuality="0" lastSocketGroupId="13" showLegacyGems="false" showSupportGemTypes="ALL" sortGemsByDPS="true" sortGemsByDPSField="CombinedDPS">
 		<SkillSet id="1">
-			<Skill enabled="true" includeInFullDPS="false" label="" mainActiveSkill="1" mainActiveSkillCalcs="1" set1="true" set2="false" set3="false" slot="Weapon 1" source="Item:8:Foe Smasher, Rattling Sceptre">
+			<Skill enabled="true" id="1" includeInFullDPS="false" label="" mainActiveSkill="1" mainActiveSkillCalcs="1" set1="true" set2="false" set3="false" slot="Weapon 1" source="Item:8:Foe Smasher, Rattling Sceptre">
 				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gems/SkillGemSkeletalWarriorWeaponSkill" level="4" nameSpec="Skeletal Warrior" quality="11" skillId="SummonSkeletalWarriorsPlayer" skillMinion="RaisedSkeletonWarriors" skillMinionCalcs="RaisedSkeletonWarriors" skillMinionSkill="1" skillMinionSkillCalcs="1" statSetIndex="nil" statSetIndexCalcs="nil" variantId="SkeletalWarrior"/>
 				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gems/SupportGemFireInfusion" level="1" nameSpec="Fire Attunement" quality="0" skillId="SupportAddedFireDamagePlayer" statSetIndex="nil" statSetIndexCalcs="nil" variantId="AddedFireDamageSupport"/>
 				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gems/SupportGemRage" level="1" nameSpec="Rage I" quality="0" skillId="SupportRagePlayer" statSetIndex="nil" statSetIndexCalcs="nil" variantId="RageSupport"/>
 			</Skill>
-			<Skill enabled="true" includeInFullDPS="false" label="" mainActiveSkill="1" mainActiveSkillCalcs="1" set1="true" set2="false" set3="false" slot="Weapon 2" source="Item:2:Rage Rock, Sigil Crest Shield">
-				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gem/SkillGemShieldBlock" level="1" nameSpec="Raise Shield" quality="0" skillId="ShieldBlockPlayer" statSetIndex="nil" statSetIndexCalcs="nil" variantId="ShieldBlock"/>
+			<Skill enabled="true" id="2" includeInFullDPS="false" label="" mainActiveSkill="1" mainActiveSkillCalcs="1" set1="true" set2="false" set3="false" slot="Weapon 2" source="Default Attack">
+				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gem/SkillGemShieldBlock" level="6" nameSpec="Raise Shield" quality="0" skillId="ShieldBlockPlayer" statSetIndex="nil" statSetIndexCalcs="nil" variantId="ShieldBlock"/>
 			</Skill>
-			<Skill enabled="true" includeInFullDPS="false" label="" mainActiveSkill="1" mainActiveSkillCalcs="1" set1="true" set2="true" set3="true">
+			<Skill enabled="true" id="3" includeInFullDPS="false" label="" mainActiveSkill="1" mainActiveSkillCalcs="1" set1="true" set2="true" set3="true">
 				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gem/SkillGemLivingBombPlayer" level="4" nameSpec="Living Bomb" quality="0" skillId="LivingBombPlayer" statSetIndex="nil" statSetIndexCalcs="nil" variantId="LivingBombPlayer"/>
 			</Skill>
-			<Skill enabled="true" includeInFullDPS="false" label="" mainActiveSkill="1" mainActiveSkillCalcs="1" set1="true" set2="true" set3="true">
+			<Skill enabled="true" id="4" includeInFullDPS="false" label="" mainActiveSkill="1" mainActiveSkillCalcs="1" set1="true" set2="true" set3="true">
 				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gems/SkillGemSkeletalFrostMage" level="5" nameSpec="Skeletal Frost Mage" quality="0" skillId="SummonSkeletalFrostMagesPlayer" skillMinion="RaisedSkeletonFrostMage" skillMinionCalcs="RaisedSkeletonFrostMage" skillMinionSkill="1" skillMinionSkillCalcs="1" statSetIndex="nil" statSetIndexCalcs="nil" variantId="SkeletalFrostMage"/>
 			</Skill>
-			<Skill enabled="true" includeInFullDPS="false" label="" mainActiveSkill="1" mainActiveSkillCalcs="1" set1="true" set2="true" set3="true">
+			<Skill enabled="true" id="5" includeInFullDPS="false" label="" mainActiveSkill="1" mainActiveSkillCalcs="1" set1="true" set2="true" set3="true">
 				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gem/SkillGemUnearth" level="4" nameSpec="Unearth" quality="0" skillId="UnearthPlayer" skillMinion="UnearthBoneConstruct" skillMinionCalcs="UnearthBoneConstruct" skillMinionSkill="1" skillMinionSkillCalcs="1" statSetIndex="nil" statSetIndexCalcs="nil" variantId="Unearth"/>
 				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gems/SupportGemBrutality" level="1" nameSpec="Brutality I" quality="0" skillId="SupportBrutalityPlayer" statSetIndex="nil" statSetIndexCalcs="nil" variantId="BrutalitySupport"/>
 			</Skill>
-			<Skill enabled="true" includeInFullDPS="false" label="" mainActiveSkill="1" mainActiveSkillCalcs="1" set1="true" set2="true" set3="true">
+			<Skill enabled="true" id="6" includeInFullDPS="false" label="" mainActiveSkill="1" mainActiveSkillCalcs="1" set1="true" set2="true" set3="true">
 				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gems/SkillGemIceNova" level="5" nameSpec="Ice Nova" quality="0" skillId="IceNovaPlayer" statSetIndex="nil" statSetIndexCalcs="nil" variantId="IceNova"/>
 			</Skill>
-			<Skill enabled="true" includeInFullDPS="false" label="" mainActiveSkill="1" mainActiveSkillCalcs="1" set1="true" set2="true" set3="true">
+			<Skill enabled="true" id="7" includeInFullDPS="false" label="" mainActiveSkill="1" mainActiveSkillCalcs="1" set1="true" set2="true" set3="true">
 				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gem/SkillGemEntangle" level="4" nameSpec="Entangle" quality="0" skillId="EntanglePlayer" statSetIndex="nil" statSetIndexCalcs="nil" variantId="Entangle"/>
 				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gems/SupportGemEncumbrance" level="1" nameSpec="Slow Potency" quality="0" skillId="SupportSlowPotencyPlayer" statSetIndex="nil" statSetIndexCalcs="nil" variantId="SlowPotencySupport"/>
 			</Skill>
-			<Skill enabled="true" includeInFullDPS="false" label="" mainActiveSkill="1" mainActiveSkillCalcs="1" set1="true" set2="true" set3="true">
+			<Skill enabled="true" id="8" includeInFullDPS="false" label="" mainActiveSkill="1" mainActiveSkillCalcs="1" set1="true" set2="true" set3="true">
 				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gem/SkillGemFireball" level="6" nameSpec="Fireball" quality="0" skillId="FireballPlayer" statSetIndex="nil" statSetIndexCalcs="nil" variantId="Fireball"/>
 				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gems/SupportGemArcaneSurge" level="1" nameSpec="Arcane Surge" quality="0" skillId="SupportArcaneSurgePlayer" statSetIndex="nil" statSetIndexCalcs="nil" variantId="ArcaneSurgeSupport"/>
 			</Skill>
-			<Skill enabled="true" includeInFullDPS="false" label="" mainActiveSkill="1" mainActiveSkillCalcs="1" set1="true" set2="true" set3="true">
+			<Skill enabled="true" id="9" includeInFullDPS="false" label="" mainActiveSkill="1" mainActiveSkillCalcs="1" set1="true" set2="true" set3="true">
 				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gems/SkillGemFrostBomb" level="6" nameSpec="Frost Bomb" quality="0" skillId="FrostBombPlayer" statSetIndex="nil" statSetIndexCalcs="nil" variantId="FrostBomb"/>
 			</Skill>
-			<Skill enabled="true" includeInFullDPS="false" label="" mainActiveSkill="1" mainActiveSkillCalcs="1" set1="false" set2="true" set3="true">
+			<Skill enabled="true" id="10" includeInFullDPS="false" label="" mainActiveSkill="1" mainActiveSkillCalcs="1" set1="false" set2="true" set3="true">
 				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gems/SkillGemWolfPounce" level="3" nameSpec="Pounce" quality="0" skillId="WolfPouncePlayer" skillMinion="WolfMinion" skillMinionCalcs="WolfMinion" skillMinionSkill="1" skillMinionSkillCalcs="1" statSetIndex="nil" statSetIndexCalcs="nil" variantId="WolfPounce"/>
 			</Skill>
-			<Skill enabled="true" includeInFullDPS="nil" label="" mainActiveSkill="1" mainActiveSkillCalcs="1" set1="true" set2="false" set3="false" slot="Weapon 2" source="Default Attack">
-				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gem/SkillGemShieldBlock" level="6" nameSpec="Raise Shield" quality="0" skillId="ShieldBlockPlayer" variantId="ShieldBlock"/>
-			</Skill>
-			<Skill enabled="true" includeInFullDPS="nil" label="Thorns" mainActiveSkill="nil" mainActiveSkillCalcs="nil" set1="true" set2="true" set3="true" source="Thorns">
+			<Skill enabled="true" id="13" includeInFullDPS="nil" label="Thorns" mainActiveSkill="nil" mainActiveSkillCalcs="nil" set1="true" set2="true" set3="true" source="Thorns">
 				<Gem corruptLevel="nil" corrupted="nil" count="nil" enableGlobal1="nil" enableGlobal2="nil" enabled="true" level="1" nameSpec="" quality="0" skillId="ThornsPlayer"/>
 			</Skill>
 		</SkillSet>

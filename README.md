@@ -1,6 +1,6 @@
 # PoB Redux build corpus
 
-A dataset of 5,876 Path of Building builds from the Path of Exile 2 and Path of Exile 1 league ladders.
+A dataset of 6,324 Path of Building builds from the Path of Exile 2 and Path of Exile 1 league ladders.
 [PoB Redux](https://github.com/pobredux/pob-redux) uses it to test its calculations and optimisers against real
 characters.
 
@@ -11,7 +11,7 @@ every build with the stats Path of Building calculated for it. Account and chara
 
 | Game | League | Snapshots | Builds |
 |---|---|---|---:|
-| Path of Exile 2 | Conquerors of Wraeclast | `hour-6`, `hour-12`, `hour-18`, `day-1`, `day-2`, `day-3` | 3,439 |
+| Path of Exile 2 | Conquerors of Wraeclast | `hour-6`, `hour-12`, `hour-18`, `day-1`, `day-2`, `day-3`, `2026-12-23` | 3,887 |
 | Path of Exile 2 | Forbidden Rites | `day-1`, `week-1`, `2026-09-17` | 1,093 |
 | Path of Exile 1 | Covens | `day-1`, `day-2`, `2026-11-25` | 1,008 |
 | Path of Exile 1 | Allflame | `2026-09-27` | 336 |

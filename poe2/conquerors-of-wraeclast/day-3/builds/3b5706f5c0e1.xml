@@ -49,9 +49,8 @@
 		<PlayerStat stat="ChaosMaximumHitTaken" value="4300"/>
 		<PlayerStat stat="Nightguard" value="0"/>
 		<PlayerStat stat="ReservedNightguard" value="0"/>
-		<PlayerStat stat="Spirit" value="1"/>
-		<PlayerStat stat="SpiritUnreserved" value="-99"/>
-		<PlayerStat stat="SpiritUnreservedPercent" value="-9900"/>
+		<PlayerStat stat="Spirit" value="0"/>
+		<PlayerStat stat="SpiritUnreserved" value="-100"/>
 		<PlayerStat stat="Life" value="2092"/>
 		<PlayerStat stat="Spec:LifeInc" value="6"/>
 		<PlayerStat stat="LifeUnreserved" value="2092"/>
@@ -116,7 +115,7 @@
 		<PlayerStat stat="FrenzyChargesMax" value="3"/>
 		<PlayerStat stat="EnduranceCharges" value="0"/>
 		<PlayerStat stat="EnduranceChargesMax" value="3"/>
-		<Buffs buffList="Attrition, Vitality II" combatList="" curseList="Bloodhound&apos;s Mark"/>
+		<Buffs buffList="Attrition, Mark of Siphoning, Vitality II" combatList="" curseList="Bloodhound&apos;s Mark"/>
 		<TimelessData devotionVariant1="1" devotionVariant2="1" searchList="" searchListFallback="" socketFilterDistance="0"/>
 	</Build>
 	<Calcs>
@@ -158,6 +157,7 @@
 		<Section collapsed="true" id="Flasks" subsection="ManaFlasks"/>
 		<Section collapsed="true" id="Flasks" subsection="Charms"/>
 		<Section collapsed="true" id="Rage" subsection="Rage"/>
+		<Section collapsed="true" id="Darkness" subsection="Darkness"/>
 		<Section collapsed="true" id="Charges" subsection="Charges"/>
 		<Section collapsed="true" id="Charges" subsection="Endurance"/>
 		<Section collapsed="true" id="Charges" subsection="Frenzy"/>
@@ -184,15 +184,6 @@
 			<Input boolean="true" name="conditionEnemyIgnited"/>
 			<Input name="multiplierNearbyEnemies" number="1"/>
 			<Input name="multiplierNearbyRareOrUniqueEnemies" number="1"/>
-			<Input boolean="false" name="questAct 1ClearfellBeira"/>
-			<Input boolean="false" name="questAct 1FreythornKing In The Mists"/>
-			<Input boolean="false" name="questAct 1Ogham ManorCandlemass"/>
-			<Input boolean="false" name="questAct 2Spires of DesharSisters of Garukhan Shrine"/>
-			<Input boolean="false" name="questAct 3Azak BogIgnagduk"/>
-			<Input boolean="false" name="questAct 3Jiquani&apos;s MachinariumBlackjaw"/>
-			<Input boolean="false" name="questAct 4Eye of HinekoraSilent Hall"/>
-			<Input boolean="false" name="questInterlude 2Khari CrossingMolten Shrine"/>
-			<Input boolean="false" name="questInterlude 3Kriar VillageLythara"/>
 			<Placeholder name="ChillStacks" number="1"/>
 			<Placeholder name="ScorchStacks" number="1"/>
 			<Placeholder name="ShockStacks" number="1"/>
@@ -220,10 +211,16 @@
 			<Placeholder name="enemyLightningResist" number="50"/>
 			<Placeholder name="enemyPhysicalDamage" number="965"/>
 			<Placeholder name="enemySpeed" number="700"/>
+			<Placeholder name="energyShieldHeldPercent" number="100"/>
+			<Placeholder name="lifeHeldPercent" number="100"/>
+			<Placeholder name="manaHeldPercent" number="100"/>
 			<Placeholder name="monsterPower" number="20"/>
 			<Placeholder name="multiplierCurrentEnergyShield" number="100"/>
+			<Placeholder name="multiplierDarkWhisper" number="10"/>
 			<Placeholder name="multiplierDifferentAmmoFired" number="1"/>
 			<Placeholder name="multiplierDifferentGrenadeFired" number="1"/>
+			<Placeholder name="multiplierLeviathanScale" number="10"/>
+			<Placeholder name="multiplierSacrificialFlame" number="3"/>
 			<Placeholder name="multiplierStunnedRecently" number="1"/>
 			<Placeholder name="multiplierWarcryUsedRecently" number="1"/>
 			<Placeholder name="multiplierWitheredStackCountSelf" number="10"/>
@@ -622,6 +619,9 @@ Recover Mana equal to 16% of Life Flask&apos;s Recovery Amount when used
 			<Slot active="true" itemId="11" itemPbURL="" name="Charm 1"/>
 			<Slot active="true" itemId="15" itemPbURL="" name="Charm 2"/>
 			<Slot active="true" itemId="17" itemPbURL="" name="Charm 3"/>
+			<Slot itemId="0" itemPbURL="" name="Charm 4"/>
+			<Slot itemId="0" itemPbURL="" name="Charm 5"/>
+			<Slot itemId="0" itemPbURL="" name="Charm 6"/>
 			<Slot active="true" itemId="16" itemPbURL="" name="Flask 1"/>
 			<Slot active="true" itemId="8" itemPbURL="" name="Flask 2"/>
 			<Slot itemId="0" itemPbURL="" name="Arm 1"/>
@@ -645,58 +645,58 @@ Recover Mana equal to 16% of Life Flask&apos;s Recovery Amount when used
 		
 	</Notes>
 	<Party ShowAdvanceTools="false" append="false" destination="All"/>
-	<Skills activeSkillSet="1" defaultGemLevel="normalMaximum" defaultGemQuality="0" showLegacyGems="false" showSupportGemTypes="ALL" sortGemsByDPS="true" sortGemsByDPSField="CombinedDPS">
+	<Skills activeSkillSet="1" defaultGemLevel="normalMaximum" defaultGemQuality="0" lastSocketGroupId="11" showLegacyGems="false" showSupportGemTypes="ALL" sortGemsByDPS="true" sortGemsByDPSField="CombinedDPS">
 		<SkillSet id="1">
-			<Skill enabled="true" includeInFullDPS="false" label="" mainActiveSkill="1" mainActiveSkillCalcs="1" set1="true" set2="true" set3="true">
+			<Skill enabled="true" id="1" includeInFullDPS="false" label="" mainActiveSkill="1" mainActiveSkillCalcs="1" set1="true" set2="true" set3="true">
 				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gem/SkillGemPlayerDefaultSpear" level="18" nameSpec="Spear Stab" quality="0" skillId="MeleeSpearPlayer" statSetIndex="nil" statSetIndexCalcs="nil" variantId="PlayerDefaultSpear"/>
 				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gems/SupportGemBrutality" level="1" nameSpec="Brutality I" quality="0" skillId="SupportBrutalityPlayer" statSetIndex="nil" statSetIndexCalcs="nil" variantId="BrutalitySupport"/>
 			</Skill>
-			<Skill enabled="true" includeInFullDPS="false" label="" mainActiveSkill="1" mainActiveSkillCalcs="1" set1="true" set2="true" set3="true" source="Tree:37046">
+			<Skill enabled="true" id="3" includeInFullDPS="false" label="" mainActiveSkill="1" mainActiveSkillCalcs="1" set1="true" set2="true" set3="true" source="Tree:37046">
 				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gem/SkillGemAscendancyBloodBoil" level="18" nameSpec="Blood Boil" quality="0" skillId="BloodBoilPlayer" statSetIndex="nil" statSetIndexCalcs="nil" variantId="BloodBoil"/>
 				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gem/SupportGemAcrimony" level="1" nameSpec="Acrimony" quality="0" skillId="SupportAcrimonyPlayer" statSetIndex="nil" statSetIndexCalcs="nil" variantId="AcrimonySupport"/>
 				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gems/SupportGemBrutalityTwo" level="1" nameSpec="Brutality II" quality="0" skillId="SupportBrutalityPlayerTwo" statSetIndex="nil" statSetIndexCalcs="nil" variantId="BrutalitySupportTwo"/>
 				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gems/SupportGemPhysicalMastery" level="1" nameSpec="Physical Mastery" quality="0" skillId="SupportPhysicalMasteryPlayer" statSetIndex="nil" statSetIndexCalcs="nil" variantId="PhysicalMasterySupport"/>
 			</Skill>
-			<Skill enabled="true" includeInFullDPS="false" label="" mainActiveSkill="1" mainActiveSkillCalcs="1" set1="true" set2="true" set3="true">
+			<Skill enabled="true" id="4" includeInFullDPS="false" label="" mainActiveSkill="1" mainActiveSkillCalcs="1" set1="true" set2="true" set3="true">
 				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gem/SkillGemPlayerDefaultSpearThrow" level="1" nameSpec="Spear Throw" quality="0" skillId="SpearThrowPlayer" statSetIndex="nil" statSetIndexCalcs="nil" variantId="PlayerDefaultSpearThrow"/>
 			</Skill>
-			<Skill enabled="true" includeInFullDPS="false" label="" mainActiveSkill="1" mainActiveSkillCalcs="1" set1="false" set2="true" set3="false" slot="Weapon 2 Swap" source="Default Attack">
+			<Skill enabled="true" id="5" includeInFullDPS="false" label="" mainActiveSkill="1" mainActiveSkillCalcs="1" set1="false" set2="true" set3="false" slot="Weapon 2 Swap" source="Default Attack">
 				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gem/SkillGemParry" level="18" nameSpec="Parry" quality="0" skillId="ParryPlayer" statSetIndex="nil" statSetIndexCalcs="nil" variantId="Parry"/>
 			</Skill>
-			<Skill enabled="true" includeInFullDPS="false" label="" mainActiveSkill="1" mainActiveSkillCalcs="1" set1="true" set2="true" set3="true">
+			<Skill enabled="true" id="6" includeInFullDPS="false" label="" mainActiveSkill="1" mainActiveSkillCalcs="1" set1="true" set2="true" set3="true">
 				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gem/SkillGemHeraldOfBlood" level="16" nameSpec="Herald of Blood" quality="0" skillId="HeraldOfBloodPlayer" statSetIndex="nil" statSetIndexCalcs="nil" variantId="HeraldOfBlood"/>
 				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gems/SupportGemFireInfusion" level="1" nameSpec="Fire Attunement" quality="0" skillId="SupportAddedFireDamagePlayer" statSetIndex="nil" statSetIndexCalcs="nil" variantId="AddedFireDamageSupport"/>
 				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gems/SupportGemMagnifiedEffectTwo" level="1" nameSpec="Magnified Area II" quality="0" skillId="SupportMagnifiedAreaPlayerTwo" statSetIndex="nil" statSetIndexCalcs="nil" variantId="MagnifiedAreaSupportTwo"/>
 				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gem/SupportGemHeft" level="1" nameSpec="Heft" quality="0" skillId="SupportHeftPlayer" statSetIndex="nil" statSetIndexCalcs="nil" variantId="HeftSupport"/>
 				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gems/SupportGemPhysicalMastery" level="1" nameSpec="Physical Mastery" quality="0" skillId="SupportPhysicalMasteryPlayer" statSetIndex="nil" statSetIndexCalcs="nil" variantId="PhysicalMasterySupport"/>
 			</Skill>
-			<Skill enabled="true" includeInFullDPS="false" label="" mainActiveSkill="1" mainActiveSkillCalcs="1" set1="true" set2="true" set3="true">
+			<Skill enabled="true" id="7" includeInFullDPS="false" label="" mainActiveSkill="1" mainActiveSkillCalcs="1" set1="true" set2="true" set3="true">
 				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gem/SkillGemRake" level="17" nameSpec="Rake" quality="0" skillId="RakePlayer" statSetIndex="nil" statSetIndexCalcs="nil" variantId="Rake"/>
 				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gem/SupportGemAncestralCallTwo" level="1" nameSpec="Ancestral Call II" quality="0" skillId="SupportAncestralCallPlayerTwo" statSetIndex="nil" statSetIndexCalcs="nil" variantId="AncestralCallSupportTwo"/>
 				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gems/SupportGemDeepCutsTwo" level="1" nameSpec="Deep Cuts II" quality="0" skillId="SupportDeepCutsPlayerTwo" statSetIndex="nil" statSetIndexCalcs="nil" variantId="DeepCutsSupportTwo"/>
 				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gems/SupportGemHeavySwing" level="1" nameSpec="Heavy Swing" quality="0" skillId="SupportMeleePhysicalDamagePlayer" statSetIndex="nil" statSetIndexCalcs="nil" variantId="MeleePhysicalDamageSupport"/>
 			</Skill>
-			<Skill enabled="true" includeInFullDPS="false" label="" mainActiveSkill="1" mainActiveSkillCalcs="1" set1="true" set2="true" set3="true">
+			<Skill enabled="true" id="8" includeInFullDPS="false" label="" mainActiveSkill="1" mainActiveSkillCalcs="1" set1="true" set2="true" set3="true">
 				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gem/SkillGemAttrition" level="15" nameSpec="Attrition" quality="0" skillId="AttritionPlayer" statSetIndex="nil" statSetIndexCalcs="nil" variantId="Attrition"/>
 				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gems/SupportGemVitalityTwo" level="1" nameSpec="Vitality II" quality="0" skillId="SupportVitalityPlayerTwo" statSetIndex="nil" statSetIndexCalcs="nil" variantId="VitalitySupportTwo"/>
 			</Skill>
-			<Skill enabled="true" includeInFullDPS="false" label="" mainActiveSkill="1" mainActiveSkillCalcs="1" set1="true" set2="true" set3="true">
+			<Skill enabled="true" id="9" includeInFullDPS="false" label="" mainActiveSkill="1" mainActiveSkillCalcs="1" set1="true" set2="true" set3="true">
 				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gems/SkillGemBloodHunt" level="16" nameSpec="Blood Hunt" quality="0" skillId="BloodHuntPlayer" statSetIndex="nil" statSetIndexCalcs="nil" variantId="BloodHunt"/>
 				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gems/SupportGemExecuteTwo" level="1" nameSpec="Execute II" quality="0" skillId="SupportExecutePlayerTwo" statSetIndex="nil" statSetIndexCalcs="nil" variantId="ExecuteSupportTwo"/>
 				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gem/SupportGemRageforged" level="1" nameSpec="Rageforged I" quality="0" skillId="SupportRageforgedPlayer" statSetIndex="nil" statSetIndexCalcs="nil" variantId="RageforgedSupport"/>
 				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gems/SupportGemMomentum" level="1" nameSpec="Momentum" quality="0" skillId="SupportMomentumPlayer" statSetIndex="nil" statSetIndexCalcs="nil" variantId="MomentumSupport"/>
 				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gems/SupportGemCloseCombatTwo" level="1" nameSpec="Close Combat II" quality="0" skillId="SupportCloseCombatPlayerTwo" statSetIndex="nil" statSetIndexCalcs="nil" variantId="CloseCombatSupportTwo"/>
 			</Skill>
-			<Skill enabled="true" includeInFullDPS="false" label="" mainActiveSkill="1" mainActiveSkillCalcs="1" set1="true" set2="true" set3="true">
+			<Skill enabled="true" id="10" includeInFullDPS="false" label="" mainActiveSkill="1" mainActiveSkillCalcs="1" set1="true" set2="true" set3="true">
 				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gem/SkillGemBloodhoundsMark" level="16" nameSpec="Bloodhound&apos;s Mark" quality="0" skillId="BloodhoundsMarkPlayer" statSetIndex="nil" statSetIndexCalcs="nil" variantId="BloodhoundsMark"/>
 				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gems/SupportGemMarkOfSiphoningTwo" level="1" nameSpec="Mark of Siphoning II" quality="0" skillId="SupportMarkOfSiphoningPlayerTwo" statSetIndex="nil" statSetIndexCalcs="nil" variantId="MarkOfSiphoningSupportTwo"/>
 				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gems/SupportGemChargedMark" level="1" nameSpec="Charged Mark" quality="0" skillId="SupportChargedMarkPlayer" statSetIndex="nil" statSetIndexCalcs="nil" variantId="ChargedMarkSupport"/>
 			</Skill>
-			<Skill enabled="true" includeInFullDPS="false" label="" mainActiveSkill="1" mainActiveSkillCalcs="1" removed="true" removedSkillId="ParryPlayer" removedSlot="Weapon 2 Swap" removedSource="Item:10:Tempest Sanctuary, Mammoth Targe" set1="false" set2="true" set3="false"/>
+			<Skill enabled="true" id="11" includeInFullDPS="false" label="" mainActiveSkill="1" mainActiveSkillCalcs="1" removed="true" removedSkillId="ParryPlayer" removedSlot="Weapon 2 Swap" removedSource="Item:10:Tempest Sanctuary, Mammoth Targe" set1="false" set2="true" set3="false"/>
 		</SkillSet>
 	</Skills>
 	<Tree activeSpec="1">
-		<Spec ascendClassId="3" ascendancyInternalId="Huntress3" campaignRewards="true" classId="8" classInternalId="8" masteryEffects="" nodes="55,658,976,1019,1140,1221,1773,1861,2843,2864,7628,8510,9290,9736,10909,10998,11776,13030,13279,13311,13828,14340,15182,15507,16452,16489,17750,18308,18882,18923,19104,19129,19442,19796,20952,21274,21438,21762,24922,25170,26786,28268,28304,28370,28992,29582,29941,30820,31903,32314,33216,33838,34201,34291,35015,35265,35359,35743,35987,36044,36170,36298,36365,36630,37046,37258,37361,37612,38489,40043,40918,41646,43923,46182,47709,48401,48568,48670,49379,49467,49657,50459,51213,51299,53853,54818,54990,55066,55231,55613,55958,56608,56978,58109,58149,58718,59281,59740,60735,61104,61197,61318,61396,61657,61976,62237,62804,63526,63814,64747,65322" secondaryAscendClassId="nil" treeVersion="1_0">
+		<Spec ascendClassId="3" ascendancyInternalId="Huntress3" classId="8" classInternalId="8" masteryEffects="" nodes="55,658,976,1019,1140,1221,1773,1861,2843,2864,7628,8510,9290,9736,10909,10998,11776,13030,13279,13311,13828,14340,15182,15507,16452,16489,17750,18308,18882,18923,19104,19129,19442,19796,20952,21274,21438,21762,24922,25170,26786,28268,28304,28370,28992,29582,29941,30820,31903,32314,33216,33838,34201,34291,35015,35265,35359,35743,35987,36044,36170,36298,36365,36630,37046,37258,37361,37612,38489,40043,40918,41646,43923,46182,47709,48401,48568,48670,49379,49467,49657,50459,51213,51299,53853,54818,54990,55066,55231,55613,55958,56608,56978,58109,58149,58718,59281,59740,60735,61104,61197,61318,61396,61657,61976,62237,62804,63526,63814,64747,65322" secondaryAscendClassId="nil" treeVersion="1_0">
 			<URL>
 				https://www.pathofexile.com/passive-skill-tree/AAAABggDbQA3ApID0AP7BHQExQbtB0ULGwswHcwhPiRKJggqnSr2LgAy5jPfM_82BDgEO048k0BEQGlFVkeEScJJ60qgSrlL8k1UUdhTGlO-VQJhWmJSaKJubG6QbtJxQHOOdPV4ZHyffjqBwIQuhZmF84jHicGKH4ufjJOMzI1KjcqPFpC2kYqR8ZLsllmca5_Woq6rk7Rmul29Eb24vh7A48E7wfnIDchj0l3WItbO1xrXv9k92pbdIN6S4v3jJeVe55HpXO0_7rDvDe-G79Tw2fIY8x31VPgm-Ub86_8qAAA=
 			</URL>

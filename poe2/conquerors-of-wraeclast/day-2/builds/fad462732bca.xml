@@ -25,6 +25,7 @@
 		<PlayerStat stat="LifePerSecondCost" value="0"/>
 		<PlayerStat stat="LifePercentPerSecondCost" value="0"/>
 		<PlayerStat stat="ESCost" value="0"/>
+		<PlayerStat stat="ESPercentCost" value="0"/>
 		<PlayerStat stat="ESPerSecondCost" value="0"/>
 		<PlayerStat stat="ESPercentPerSecondCost" value="0"/>
 		<PlayerStat stat="WardCost" value="0"/>
@@ -156,6 +157,7 @@
 		<Section collapsed="true" id="Flasks" subsection="ManaFlasks"/>
 		<Section collapsed="true" id="Flasks" subsection="Charms"/>
 		<Section collapsed="true" id="Rage" subsection="Rage"/>
+		<Section collapsed="true" id="Darkness" subsection="Darkness"/>
 		<Section collapsed="true" id="Charges" subsection="Charges"/>
 		<Section collapsed="true" id="Charges" subsection="Endurance"/>
 		<Section collapsed="true" id="Charges" subsection="Frenzy"/>
@@ -182,15 +184,6 @@
 			<Input boolean="true" name="conditionEnemyIgnited"/>
 			<Input name="multiplierNearbyEnemies" number="1"/>
 			<Input name="multiplierNearbyRareOrUniqueEnemies" number="1"/>
-			<Input boolean="false" name="questAct 1ClearfellBeira"/>
-			<Input boolean="false" name="questAct 1FreythornKing In The Mists"/>
-			<Input boolean="false" name="questAct 1Ogham ManorCandlemass"/>
-			<Input boolean="false" name="questAct 2Spires of DesharSisters of Garukhan Shrine"/>
-			<Input boolean="false" name="questAct 3Azak BogIgnagduk"/>
-			<Input boolean="false" name="questAct 3Jiquani&apos;s MachinariumBlackjaw"/>
-			<Input boolean="false" name="questAct 4Eye of HinekoraSilent Hall"/>
-			<Input boolean="false" name="questInterlude 2Khari CrossingMolten Shrine"/>
-			<Input boolean="false" name="questInterlude 3Kriar VillageLythara"/>
 			<Placeholder name="ChillStacks" number="1"/>
 			<Placeholder name="ScorchStacks" number="1"/>
 			<Placeholder name="ShockStacks" number="1"/>
@@ -218,10 +211,16 @@
 			<Placeholder name="enemyLightningResist" number="50"/>
 			<Placeholder name="enemyPhysicalDamage" number="965"/>
 			<Placeholder name="enemySpeed" number="700"/>
+			<Placeholder name="energyShieldHeldPercent" number="100"/>
+			<Placeholder name="lifeHeldPercent" number="100"/>
+			<Placeholder name="manaHeldPercent" number="100"/>
 			<Placeholder name="monsterPower" number="20"/>
 			<Placeholder name="multiplierCurrentEnergyShield" number="100"/>
+			<Placeholder name="multiplierDarkWhisper" number="10"/>
 			<Placeholder name="multiplierDifferentAmmoFired" number="1"/>
 			<Placeholder name="multiplierDifferentGrenadeFired" number="1"/>
+			<Placeholder name="multiplierLeviathanScale" number="10"/>
+			<Placeholder name="multiplierSacrificialFlame" number="3"/>
 			<Placeholder name="multiplierStunnedRecently" number="1"/>
 			<Placeholder name="multiplierWarcryUsedRecently" number="1"/>
 			<Placeholder name="multiplierWitheredStackCountSelf" number="10"/>
@@ -536,6 +535,9 @@ Implicits: 0
 			<Slot active="true" itemId="13" itemPbURL="" name="Charm 1"/>
 			<Slot active="true" itemId="14" itemPbURL="" name="Charm 2"/>
 			<Slot active="true" itemId="3" itemPbURL="" name="Charm 3"/>
+			<Slot itemId="0" itemPbURL="" name="Charm 4"/>
+			<Slot itemId="0" itemPbURL="" name="Charm 5"/>
+			<Slot itemId="0" itemPbURL="" name="Charm 6"/>
 			<Slot active="true" itemId="2" itemPbURL="" name="Flask 1"/>
 			<Slot active="true" itemId="11" itemPbURL="" name="Flask 2"/>
 			<Slot itemId="0" itemPbURL="" name="Arm 1"/>
@@ -556,32 +558,26 @@ Implicits: 0
 		
 	</Notes>
 	<Party ShowAdvanceTools="false" append="false" destination="All"/>
-	<Skills activeSkillSet="1" defaultGemLevel="normalMaximum" defaultGemQuality="0" showLegacyGems="false" showSupportGemTypes="ALL" sortGemsByDPS="true" sortGemsByDPSField="CombinedDPS">
+	<Skills activeSkillSet="1" defaultGemLevel="normalMaximum" defaultGemQuality="0" lastSocketGroupId="4" showLegacyGems="false" showSupportGemTypes="ALL" sortGemsByDPS="true" sortGemsByDPSField="CombinedDPS">
 		<SkillSet id="1">
-			<Skill enabled="true" includeInFullDPS="false" label="" mainActiveSkill="1" mainActiveSkillCalcs="1" set1="true" set2="false" set3="true">
-				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gem/SkillGemParry" level="1" nameSpec="Parry" quality="0" skillId="ParryPlayer" statSetIndex="nil" statSetIndexCalcs="nil" variantId="Parry"/>
+			<Skill enabled="true" id="1" includeInFullDPS="false" label="" mainActiveSkill="1" mainActiveSkillCalcs="1" set1="true" set2="false" set3="false" slot="Weapon 2" source="Default Attack">
+				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gem/SkillGemParry" level="16" nameSpec="Parry" quality="0" skillId="ParryPlayer" statSetIndex="nil" statSetIndexCalcs="nil" variantId="Parry"/>
 			</Skill>
-			<Skill enabled="true" includeInFullDPS="false" label="" mainActiveSkill="1" mainActiveSkillCalcs="1" set1="true" set2="true" set3="true">
+			<Skill enabled="true" id="2" includeInFullDPS="false" label="" mainActiveSkill="1" mainActiveSkillCalcs="1" set1="true" set2="true" set3="true">
 				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gems/SkillGemShockwaveTotem" level="12" nameSpec="Shockwave Totem" quality="0" skillId="ShockwaveTotemPlayer" statSetIndex="nil" statSetIndexCalcs="nil" variantId="ShockwaveTotem"/>
 				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gem/SupportGemAncestralUrgencyTwo" level="1" nameSpec="Urgent Totems II" quality="0" skillId="SupportUrgentTotemsPlayerTwo" statSetIndex="nil" statSetIndexCalcs="nil" variantId="UrgentTotemsSupportTwo"/>
 				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gems/SupportGemOverabundanceTwo" level="1" nameSpec="Overabundance II" quality="0" skillId="SupportIncreaseLimitPlayerTwo" statSetIndex="nil" statSetIndexCalcs="nil" variantId="IncreaseLimitSupportTwo"/>
 				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gems/SupportGemPersistenceTwo" level="1" nameSpec="Prolonged Duration II" quality="0" skillId="ProlongedDurationSupportPlayerTwo" statSetIndex="nil" statSetIndexCalcs="nil" variantId="ProlongedDurationSupportTwo"/>
 				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gems/SupportGemMagnifiedEffectTwo" level="1" nameSpec="Magnified Area II" quality="0" skillId="SupportMagnifiedAreaPlayerTwo" statSetIndex="nil" statSetIndexCalcs="nil" variantId="MagnifiedAreaSupportTwo"/>
 			</Skill>
-			<Skill enabled="true" includeInFullDPS="nil" label="" mainActiveSkill="1" mainActiveSkillCalcs="1" set1="true" set2="false" set3="false" slot="Weapon 2" source="Item:4:Silverthorne, Spiked Buckler">
-				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gem/SkillGemParrySwordTwoHand" level="1" nameSpec="Parry" quality="0" skillId="ParrySwordTwoHandPlayer" variantId="ParrySwordTwoHand"/>
-			</Skill>
-			<Skill enabled="true" includeInFullDPS="nil" label="" mainActiveSkill="1" mainActiveSkillCalcs="1" set1="true" set2="false" set3="false" slot="Weapon 1" source="Default Attack">
+			<Skill enabled="true" id="4" includeInFullDPS="nil" label="" mainActiveSkill="1" mainActiveSkillCalcs="1" set1="true" set2="false" set3="false" slot="Weapon 1" source="Default Attack">
 				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gem/SkillGemPlayerDefaultSwordShield" level="16" nameSpec="Sword Slash" quality="0" skillId="MeleeSwordShieldPlayer" variantId="PlayerDefaultSwordShield"/>
 			</Skill>
-			<Skill enabled="true" includeInFullDPS="nil" label="" mainActiveSkill="1" mainActiveSkillCalcs="1" set1="true" set2="false" set3="false" slot="Weapon 2" source="Default Attack">
-				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gem/SkillGemParry" level="16" nameSpec="Parry" quality="0" skillId="ParryPlayer" variantId="Parry"/>
-			</Skill>
-			<Skill enabled="true" includeInFullDPS="false" label="" mainActiveSkill="1" mainActiveSkillCalcs="1" removed="true" removedSkillId="ParryPlayer" removedSlot="Weapon 2" removedSource="Item:4:Silverthorne, Spiked Buckler" set1="true" set2="false" set3="false"/>
+			<Skill enabled="true" id="3" includeInFullDPS="false" label="" mainActiveSkill="1" mainActiveSkillCalcs="1" removed="true" removedSkillId="ParryPlayer" removedSlot="Weapon 2" removedSource="Item:4:Silverthorne, Spiked Buckler" set1="true" set2="false" set3="false"/>
 		</SkillSet>
 	</Skills>
 	<Tree activeSpec="1">
-		<Spec ascendClassId="0" ascendancyInternalId="" campaignRewards="true" classId="10" classInternalId="10" masteryEffects="" nodes="1420,1599,1990,2408,3597,4157,7054,7294,7576,9050,10364,10733,11252,11604,12253,14725,15829,16387,17088,18055,20916,21336,21746,24070,24647,24958,25055,25070,25361,25971,27513,27910,28272,31286,32183,32545,32701,32903,33404,33463,33866,34168,34233,35173,35696,36576,36931,37026,37250,37691,38025,38676,39307,39881,39911,41017,41580,41811,41877,42118,42750,42857,43691,43877,44683,45012,46146,46782,47009,49220,49996,50635,51522,51741,52695,53150,53698,53938,54984,55088,56045,56453,56493,57230,57821,58397,60138,61196,62438,62984,64462,64601" secondaryAscendClassId="nil" treeVersion="1_0">
+		<Spec ascendClassId="0" ascendancyInternalId="" classId="10" classInternalId="10" masteryEffects="" nodes="1420,1599,1990,2408,3597,4157,7054,7294,7576,9050,10364,10733,11252,11604,12253,14725,15829,16387,17088,18055,20916,21336,21746,24070,24647,24958,25055,25070,25361,25971,27513,27910,28272,31286,32183,32545,32701,32903,33404,33463,33866,34168,34233,35173,35696,36576,36931,37026,37250,37691,38025,38676,39307,39881,39911,41017,41580,41811,41877,42118,42750,42857,43691,43877,44683,45012,46146,46782,47009,49220,49996,50635,51522,51741,52695,53150,53698,53938,54984,55088,56045,56453,56493,57230,57821,58397,60138,61196,62438,62984,64462,64601" secondaryAscendClassId="nil" treeVersion="1_0">
 			<URL>
 				https://www.pathofexile.com/passive-skill-tree/AAAABgoAWwWMBj8HxgloDg0QPRuOHH4dmCNaKHwp7Sv0LVQv3TmFPdVAA0LARodRtFNYVPJeBmBHYX5h32HuYxFlc2t5bQZucHo2fbd_IX-9gIeCfIK3hEqFeIW5iWWLcI7gkEOQopGCkzuUiZcUmYubyZvnoDmibKNTo5Wkhqb-p2mqq6tlr9S0Qra-t6HARMNMxcvJQsodzdfPntHC0rLWyNcw2u3chdyt347h3eQd6urvDPPm9gj7zvxZAAA=
 			</URL>

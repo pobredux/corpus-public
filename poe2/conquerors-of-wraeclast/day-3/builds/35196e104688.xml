@@ -113,7 +113,7 @@
 		<PlayerStat stat="FrenzyChargesMax" value="3"/>
 		<PlayerStat stat="EnduranceCharges" value="0"/>
 		<PlayerStat stat="EnduranceChargesMax" value="3"/>
-		<Buffs buffList="Alchemists Boon, Charge Infusion, Clarity II, Cool Headed, Herbalism II, Purity of Ice, Strong Hearted, Warm Blooded" combatList="" curseList=""/>
+		<Buffs buffList="Alchemists Boon, Charge Infusion, Clarity II, Cool Headed, Ghost Dance, Herbalism II, Purity of Ice, Strong Hearted, Warm Blooded" combatList="" curseList=""/>
 		<TimelessData devotionVariant1="1" devotionVariant2="1" searchList="" searchListFallback="" socketFilterDistance="0"/>
 	</Build>
 	<Calcs>
@@ -155,6 +155,7 @@
 		<Section collapsed="true" id="Flasks" subsection="ManaFlasks"/>
 		<Section collapsed="true" id="Flasks" subsection="Charms"/>
 		<Section collapsed="true" id="Rage" subsection="Rage"/>
+		<Section collapsed="true" id="Darkness" subsection="Darkness"/>
 		<Section collapsed="true" id="Charges" subsection="Charges"/>
 		<Section collapsed="true" id="Charges" subsection="Endurance"/>
 		<Section collapsed="true" id="Charges" subsection="Frenzy"/>
@@ -181,15 +182,6 @@
 			<Input boolean="true" name="conditionEnemyIgnited"/>
 			<Input name="multiplierNearbyEnemies" number="1"/>
 			<Input name="multiplierNearbyRareOrUniqueEnemies" number="1"/>
-			<Input boolean="false" name="questAct 1ClearfellBeira"/>
-			<Input boolean="false" name="questAct 1FreythornKing In The Mists"/>
-			<Input boolean="false" name="questAct 1Ogham ManorCandlemass"/>
-			<Input boolean="false" name="questAct 2Spires of DesharSisters of Garukhan Shrine"/>
-			<Input boolean="false" name="questAct 3Azak BogIgnagduk"/>
-			<Input boolean="false" name="questAct 3Jiquani&apos;s MachinariumBlackjaw"/>
-			<Input boolean="false" name="questAct 4Eye of HinekoraSilent Hall"/>
-			<Input boolean="false" name="questInterlude 2Khari CrossingMolten Shrine"/>
-			<Input boolean="false" name="questInterlude 3Kriar VillageLythara"/>
 			<Placeholder name="ChillStacks" number="1"/>
 			<Placeholder name="ScorchStacks" number="1"/>
 			<Placeholder name="ShockStacks" number="1"/>
@@ -217,10 +209,16 @@
 			<Placeholder name="enemyLightningResist" number="50"/>
 			<Placeholder name="enemyPhysicalDamage" number="965"/>
 			<Placeholder name="enemySpeed" number="700"/>
+			<Placeholder name="energyShieldHeldPercent" number="100"/>
+			<Placeholder name="lifeHeldPercent" number="100"/>
+			<Placeholder name="manaHeldPercent" number="100"/>
 			<Placeholder name="monsterPower" number="20"/>
 			<Placeholder name="multiplierCurrentEnergyShield" number="100"/>
+			<Placeholder name="multiplierDarkWhisper" number="10"/>
 			<Placeholder name="multiplierDifferentAmmoFired" number="1"/>
 			<Placeholder name="multiplierDifferentGrenadeFired" number="1"/>
+			<Placeholder name="multiplierLeviathanScale" number="10"/>
+			<Placeholder name="multiplierSacrificialFlame" number="3"/>
 			<Placeholder name="multiplierStunnedRecently" number="1"/>
 			<Placeholder name="multiplierWarcryUsedRecently" number="1"/>
 			<Placeholder name="multiplierWitheredStackCountSelf" number="10"/>
@@ -603,6 +601,9 @@ Implicits: 3
 			<Slot active="true" itemId="5" itemPbURL="" name="Charm 1"/>
 			<Slot active="true" itemId="13" itemPbURL="" name="Charm 2"/>
 			<Slot active="true" itemId="0" itemPbURL="" name="Charm 3"/>
+			<Slot itemId="0" itemPbURL="" name="Charm 4"/>
+			<Slot itemId="0" itemPbURL="" name="Charm 5"/>
+			<Slot itemId="0" itemPbURL="" name="Charm 6"/>
 			<Slot active="true" itemId="7" itemPbURL="" name="Flask 1"/>
 			<Slot active="true" itemId="8" itemPbURL="" name="Flask 2"/>
 			<Slot itemId="0" itemPbURL="" name="Arm 1"/>
@@ -626,38 +627,35 @@ Implicits: 3
 		
 	</Notes>
 	<Party ShowAdvanceTools="false" append="false" destination="All"/>
-	<Skills activeSkillSet="1" defaultGemLevel="normalMaximum" defaultGemQuality="0" showLegacyGems="false" showSupportGemTypes="ALL" sortGemsByDPS="true" sortGemsByDPSField="CombinedDPS">
+	<Skills activeSkillSet="1" defaultGemLevel="normalMaximum" defaultGemQuality="0" lastSocketGroupId="6" showLegacyGems="false" showSupportGemTypes="ALL" sortGemsByDPS="true" sortGemsByDPSField="CombinedDPS">
 		<SkillSet id="1">
-			<Skill enabled="true" includeInFullDPS="false" label="" mainActiveSkill="1" mainActiveSkillCalcs="1" set1="true" set2="false" set3="false" slot="Weapon 1" source="Item:15:Carrion Grinder, Shrine Sceptre">
+			<Skill enabled="true" id="1" includeInFullDPS="false" label="" mainActiveSkill="1" mainActiveSkillCalcs="1" set1="true" set2="false" set3="false" slot="Weapon 1" source="Item:15:Carrion Grinder, Shrine Sceptre">
 				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gems/SkillGemPurityOfIce" level="8" nameSpec="Purity of Ice" quality="20" skillId="PurityOfIcePlayer" statSetIndex="nil" statSetIndexCalcs="nil" variantId="PurityOfIce"/>
 				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gem/SupportGemStrongHearted" level="1" nameSpec="Strong Hearted" quality="0" skillId="SupportStrongHeartedPlayer" statSetIndex="nil" statSetIndexCalcs="nil" variantId="StrongHeartedSupport"/>
 				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gem/SupportGemCoolHeaded" level="1" nameSpec="Cool Headed" quality="0" skillId="SupportCoolheadedPlayer" statSetIndex="nil" statSetIndexCalcs="nil" variantId="CoolHeadedSupport"/>
 			</Skill>
-			<Skill enabled="true" includeInFullDPS="false" label="" mainActiveSkill="1" mainActiveSkillCalcs="1" set1="true" set2="true" set3="true">
-				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gems/SkillGemWerewolfPack" level="15" nameSpec="Werewolf Pack" quality="0" skillId="WerewolfPackPlayer" statSetIndex="nil" statSetIndexCalcs="nil" variantId="WerewolfPack"/>
+			<Skill enabled="true" id="2" includeInFullDPS="false" label="" mainActiveSkill="1" mainActiveSkillCalcs="1" set1="true" set2="true" set3="true" slot="Helmet" source="Item:14:Alpha&apos;s Howl, Plumed Cap">
+				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gems/SkillGemWerewolfPack" level="15" nameSpec="Werewolf Pack" quality="20" skillId="WerewolfPackPlayer" statSetIndex="nil" statSetIndexCalcs="nil" variantId="WerewolfPack"/>
 			</Skill>
-			<Skill enabled="true" includeInFullDPS="false" label="" mainActiveSkill="1" mainActiveSkillCalcs="1" set1="true" set2="true" set3="true">
+			<Skill enabled="true" id="3" includeInFullDPS="false" label="" mainActiveSkill="1" mainActiveSkillCalcs="1" set1="true" set2="true" set3="true">
 				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gems/SkillGemGhostDance" level="19" nameSpec="Ghost Dance" quality="0" skillId="GhostDancePlayer" statSetIndex="nil" statSetIndexCalcs="nil" variantId="GhostDance"/>
 				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gems/SupportGemIngenuityTwo" level="1" nameSpec="Cooldown Recovery II" quality="0" skillId="SupportCooldownRecoveryPlayerTwo" statSetIndex="nil" statSetIndexCalcs="nil" variantId="CooldownRecoverySupportTwo"/>
 				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gem/SupportGemWarmBlooded" level="1" nameSpec="Warm Blooded" quality="0" skillId="SupportWarmbloodedPlayer" statSetIndex="nil" statSetIndexCalcs="nil" variantId="WarmBloodedSupport"/>
 			</Skill>
-			<Skill enabled="true" includeInFullDPS="false" label="" mainActiveSkill="1" mainActiveSkillCalcs="1" set1="true" set2="true" set3="true">
+			<Skill enabled="true" id="4" includeInFullDPS="false" label="" mainActiveSkill="1" mainActiveSkillCalcs="1" set1="true" set2="true" set3="true">
 				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gem/SkillGemChargeInfusion" level="16" nameSpec="Charge Regulation" quality="0" skillId="ChargeRegulationPlayer" statSetIndex="nil" statSetIndexCalcs="nil" variantId="ChargeRegulation"/>
 			</Skill>
-			<Skill enabled="true" includeInFullDPS="false" label="" mainActiveSkill="1" mainActiveSkillCalcs="1" set1="true" set2="true" set3="true">
+			<Skill enabled="true" id="5" includeInFullDPS="false" label="" mainActiveSkill="1" mainActiveSkillCalcs="1" set1="true" set2="true" set3="true">
 				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gem/SkillGemAlchemistsBoon" level="19" nameSpec="Alchemist&apos;s Boon" quality="0" skillId="AlchemistsBoonPlayer" statSetIndex="nil" statSetIndexCalcs="nil" variantId="AlchemistsBoon"/>
 				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gems/SupportGemHerbalismTwo" level="1" nameSpec="Herbalism II" quality="0" skillId="SupportHerbalismPlayerTwo" statSetIndex="nil" statSetIndexCalcs="nil" variantId="HerbalismSupportTwo"/>
 				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gems/SupportGemClarityTwo" level="1" nameSpec="Clarity II" quality="0" skillId="SupportClarityPlayerTwo" statSetIndex="nil" statSetIndexCalcs="nil" variantId="ClaritySupportTwo"/>
 			</Skill>
-			<Skill enabled="true" includeInFullDPS="false" label="" mainActiveSkill="1" mainActiveSkillCalcs="1" set1="true" set2="true" set3="true" slot="Helmet" source="Item:14:Alpha&apos;s Howl, Plumed Cap">
-				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gems/SkillGemWerewolfPack" level="15" nameSpec="Werewolf Pack" quality="20" skillId="WerewolfPackPlayer" statSetIndex="nil" statSetIndexCalcs="nil" variantId="WerewolfPack"/>
-			</Skill>
 		</SkillSet>
 	</Skills>
 	<Tree activeSpec="1">
-		<Spec ascendClassId="2" ascendancyInternalId="Ranger3" campaignRewards="true" classId="2" classInternalId="2" masteryEffects="" nodes="16,1221,1583,2559,3251,3463,3775,4059,4328,5702,7526,8908,9798,10053,10131,10382,10881,11604,11838,11916,12183,12208,12249,12761,13157,13411,13619,13711,13828,14340,14658,15975,16387,16433,16460,16484,16705,17088,17367,17602,17702,18882,18923,19355,19470,20952,21280,23343,23685,23788,24165,24647,24825,24868,24922,25100,25557,26034,26363,26598,26786,27500,28050,28370,28464,28992,29240,29479,30047,30562,30871,32701,32813,33112,34136,34201,34324,35743,35901,35987,36676,38296,39607,41619,42250,42379,42658,42805,45244,45709,45713,46454,48198,48401,48736,48768,49291,49466,49657,49691,50328,50459,50469,50609,50755,51741,53941,55668,56045,56349,56838,57821,57945,58109,58388,59281,59653,61106,61312,61403,61976,62230,62237,62542,62841,62984,63526,63566,63888" secondaryAscendClassId="nil" treeVersion="1_0">
+		<Spec ascendClassId="2" ascendancyInternalId="Ranger3" classId="2" classInternalId="2" masteryEffects="" nodes="16,1221,1583,2559,3251,3463,3775,4059,4328,5702,7526,8908,9798,10053,10131,10382,10881,11604,11838,11916,12183,12208,12249,12761,12795,13157,13411,13619,13711,13828,14340,14658,15975,16387,16433,16460,16484,16705,17088,17367,17602,17702,18882,18923,19355,19470,20952,21280,23343,23685,23788,24165,24647,24825,24868,24922,25100,25557,26034,26363,26598,26786,27500,28050,28370,28464,28992,29240,29479,30047,30562,30871,32701,32813,33112,34136,34201,34324,35743,35901,35987,36676,38296,39607,41619,42250,42379,42658,42805,45244,45709,45713,46454,48198,48401,48736,48768,49291,49466,49657,49691,50328,50459,50469,50609,50755,51741,53941,55668,56045,56349,56838,57821,57945,58109,58388,59281,59653,61106,61312,61403,61976,62230,62237,62542,62841,62984,63526,63566,63888" secondaryAscendClassId="nil" treeVersion="1_0">
 			<URL>
-				https://www.pathofexile.com/passive-skill-tree/AAAABgICfwAQBMUJ_wyzDYcOvw_bEOgWRh1mIswmRidFJ5MojiqBLVQuPi6ML5cvsC_ZMdkzZTRjNTM1jzYEOAQ5Qj5nQANAMUBMQGRBQULAQ9dEwkUmScJJ60ubTA5R2FMgWy9chVzsXmVgR2D5YSRhWmIMY9Vlsmb7Z-ZoomtsbZJu0m8wcUByOHMndV93YniXf72ALYFYhViFmYYUi5-MPYyTj0SVmJq3opOlCqWLpqKnNbC8so2ykbV2vEa9Eb5gvoDAi8E6wfnCG8SYxSXFscZDyh3Stdl02u3cHd4G4d3iWeL95BTnkekF7rLvgO_b8hjzFvMd9E71efYI-Cb4TvmQAAA=
+				https://www.pathofexile.com/passive-skill-tree/AAAABgICgAAQBMUJ_wyzDYcOvw_bEOgWRh1mIswmRidFJ5MojiqBLVQuPi6ML5cvsC_ZMdkx-zNlNGM1MzWPNgQ4BDlCPmdAA0AxQExAZEFBQsBD10TCRSZJwknrS5tMDlHYUyBbL1yFXOxeZWBHYPlhJGFaYgxj1WWyZvtn5miia2xtkm7SbzBxQHI4cyd1X3dieJd_vYAtgViFWIWZhhSLn4w9jJOPRJWYmreik6UKpYumoqc1sLyyjbKRtXa8Rr0RvmC-gMCLwTrB-cIbxJjFJcWxxkPKHdK12XTa7dwd3gbh3eJZ4v3kFOeR6QXusu-A79vyGPMW8x30TvV59gj4JvhO-ZAAAA==
 			</URL>
 			<Sockets>
 				<Socket itemId="2" nodeId="23788"/>
@@ -665,7 +663,6 @@ Implicits: 3
 				<Socket itemId="1" nodeId="48768"/>
 			</Sockets>
 			<Overrides>
-				<VariantOverride effectId="12795" nodeId="16433"/>
 				<AttributeOverride dexNodes="5702,13411,14658,24647,26598,29479,30047,34136,50469" intNodes="18882,32701" strNodes=""/>
 			</Overrides>
 		</Spec>

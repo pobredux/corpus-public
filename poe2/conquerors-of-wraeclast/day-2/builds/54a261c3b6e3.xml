@@ -27,6 +27,7 @@
 		<PlayerStat stat="LifePerSecondCost" value="16.460905349794"/>
 		<PlayerStat stat="LifePercentPerSecondCost" value="0"/>
 		<PlayerStat stat="ESCost" value="0"/>
+		<PlayerStat stat="ESPercentCost" value="0"/>
 		<PlayerStat stat="ESPerSecondCost" value="0"/>
 		<PlayerStat stat="ESPercentPerSecondCost" value="0"/>
 		<PlayerStat stat="WardCost" value="0"/>
@@ -42,12 +43,12 @@
 		<PlayerStat stat="ReqInt" value="10"/>
 		<PlayerStat stat="Devotion" value="0"/>
 		<PlayerStat stat="Tribute" value="0"/>
-		<PlayerStat stat="TotalEHP" value="15582.890171812"/>
-		<PlayerStat stat="PhysicalMaximumHitTaken" value="4287"/>
-		<PlayerStat stat="LightningMaximumHitTaken" value="9184"/>
-		<PlayerStat stat="FireMaximumHitTaken" value="9228"/>
-		<PlayerStat stat="ColdMaximumHitTaken" value="11335"/>
-		<PlayerStat stat="ChaosMaximumHitTaken" value="12292"/>
+		<PlayerStat stat="TotalEHP" value="19020.835557671"/>
+		<PlayerStat stat="PhysicalMaximumHitTaken" value="4830"/>
+		<PlayerStat stat="LightningMaximumHitTaken" value="10296"/>
+		<PlayerStat stat="FireMaximumHitTaken" value="10357"/>
+		<PlayerStat stat="ColdMaximumHitTaken" value="12683"/>
+		<PlayerStat stat="ChaosMaximumHitTaken" value="13658"/>
 		<PlayerStat stat="Nightguard" value="0"/>
 		<PlayerStat stat="ReservedNightguard" value="0"/>
 		<PlayerStat stat="Spirit" value="46"/>
@@ -92,7 +93,7 @@
 		<PlayerStat stat="DeflectChance" value="0"/>
 		<PlayerStat stat="Armour" value="16937"/>
 		<PlayerStat stat="Spec:ArmourInc" value="336"/>
-		<PlayerStat stat="PhysicalDamageReduction" value="63"/>
+		<PlayerStat stat="PhysicalDamageReduction" value="67"/>
 		<PlayerStat stat="EffectiveBlockChance" value="0"/>
 		<PlayerStat stat="EffectiveSpellBlockChance" value="0"/>
 		<PlayerStat stat="AttackDodgeChance" value="0"/>
@@ -159,6 +160,7 @@
 		<Section collapsed="true" id="Flasks" subsection="ManaFlasks"/>
 		<Section collapsed="true" id="Flasks" subsection="Charms"/>
 		<Section collapsed="true" id="Rage" subsection="Rage"/>
+		<Section collapsed="true" id="Darkness" subsection="Darkness"/>
 		<Section collapsed="true" id="Charges" subsection="Charges"/>
 		<Section collapsed="true" id="Charges" subsection="Endurance"/>
 		<Section collapsed="true" id="Charges" subsection="Frenzy"/>
@@ -187,15 +189,6 @@
 			<Input name="multiplierNearbyEnemies" number="1"/>
 			<Input name="multiplierNearbyRareOrUniqueEnemies" number="1"/>
 			<Input name="multiplierRage" number="30"/>
-			<Input boolean="false" name="questAct 1ClearfellBeira"/>
-			<Input boolean="false" name="questAct 1FreythornKing In The Mists"/>
-			<Input boolean="false" name="questAct 1Ogham ManorCandlemass"/>
-			<Input boolean="false" name="questAct 2Spires of DesharSisters of Garukhan Shrine"/>
-			<Input boolean="false" name="questAct 3Azak BogIgnagduk"/>
-			<Input boolean="false" name="questAct 3Jiquani&apos;s MachinariumBlackjaw"/>
-			<Input boolean="false" name="questAct 4Eye of HinekoraSilent Hall"/>
-			<Input boolean="false" name="questInterlude 2Khari CrossingMolten Shrine"/>
-			<Input boolean="false" name="questInterlude 3Kriar VillageLythara"/>
 			<Input boolean="true" name="useEnduranceCharges"/>
 			<Input boolean="true" name="useFrenzyCharges"/>
 			<Input boolean="true" name="usePowerCharges"/>
@@ -226,10 +219,16 @@
 			<Placeholder name="enemyLightningResist" number="50"/>
 			<Placeholder name="enemyPhysicalDamage" number="965"/>
 			<Placeholder name="enemySpeed" number="700"/>
+			<Placeholder name="energyShieldHeldPercent" number="100"/>
+			<Placeholder name="lifeHeldPercent" number="100"/>
+			<Placeholder name="manaHeldPercent" number="100"/>
 			<Placeholder name="monsterPower" number="20"/>
 			<Placeholder name="multiplierCurrentEnergyShield" number="100"/>
+			<Placeholder name="multiplierDarkWhisper" number="10"/>
 			<Placeholder name="multiplierDifferentAmmoFired" number="1"/>
 			<Placeholder name="multiplierDifferentGrenadeFired" number="1"/>
+			<Placeholder name="multiplierLeviathanScale" number="10"/>
+			<Placeholder name="multiplierSacrificialFlame" number="3"/>
 			<Placeholder name="multiplierStunnedRecently" number="1"/>
 			<Placeholder name="multiplierWarcryUsedRecently" number="1"/>
 			<Placeholder name="multiplierWitheredStackCountSelf" number="10"/>
@@ -499,6 +498,7 @@ Intimidate enemies when they Hit you
 +135 to maximum Life
 +24% to Fire Resistance
 {desecrated}+17% to Fire and Chaos Resistances
+			<ModRange id="3" range="0.5"/>
 			<ModRange id="4" range="0.5"/>
 			<ModRange id="5" range="0.5"/>
 			<ModRange id="6" range="0.5"/>
@@ -525,6 +525,9 @@ Intimidate enemies when they Hit you
 			<Slot active="true" itemId="4" itemPbURL="" name="Charm 1"/>
 			<Slot active="true" itemId="8" itemPbURL="" name="Charm 2"/>
 			<Slot active="true" itemId="5" itemPbURL="" name="Charm 3"/>
+			<Slot itemId="0" itemPbURL="" name="Charm 4"/>
+			<Slot itemId="0" itemPbURL="" name="Charm 5"/>
+			<Slot itemId="0" itemPbURL="" name="Charm 6"/>
 			<Slot active="true" itemId="7" itemPbURL="" name="Flask 1"/>
 			<Slot active="true" itemId="3" itemPbURL="" name="Flask 2"/>
 			<Slot itemId="0" itemPbURL="" name="Arm 1"/>
@@ -545,27 +548,27 @@ Intimidate enemies when they Hit you
 		
 	</Notes>
 	<Party ShowAdvanceTools="false" append="false" destination="All"/>
-	<Skills activeSkillSet="1" defaultGemLevel="normalMaximum" defaultGemQuality="0" showLegacyGems="false" showSupportGemTypes="ALL" sortGemsByDPS="true" sortGemsByDPSField="CombinedDPS">
+	<Skills activeSkillSet="1" defaultGemLevel="normalMaximum" defaultGemQuality="0" lastSocketGroupId="3" showLegacyGems="false" showSupportGemTypes="ALL" sortGemsByDPS="true" sortGemsByDPSField="CombinedDPS">
 		<SkillSet id="1">
-			<Skill enabled="true" includeInFullDPS="false" label="" mainActiveSkill="1" mainActiveSkillCalcs="1" set1="true" set2="true" set3="true">
+			<Skill enabled="true" id="1" includeInFullDPS="false" label="" mainActiveSkill="1" mainActiveSkillCalcs="1" set1="true" set2="true" set3="true">
 				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gem/SkillGemHeraldOfBlood" level="17" nameSpec="Herald of Blood" quality="0" skillId="HeraldOfBloodPlayer" statSetIndex="nil" statSetIndexCalcs="nil" variantId="HeraldOfBlood"/>
 				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gems/SupportGemLifeThiefThree" level="1" nameSpec="Life Leech III" quality="0" skillId="SupportLifeLeechPlayerThree" statSetIndex="nil" statSetIndexCalcs="nil" variantId="LifeLeechSupportThree"/>
 				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gems/SupportGemMagnifiedEffectTwo" level="1" nameSpec="Magnified Area II" quality="0" skillId="SupportMagnifiedAreaPlayerTwo" statSetIndex="nil" statSetIndexCalcs="nil" variantId="MagnifiedAreaSupportTwo"/>
 			</Skill>
-			<Skill enabled="true" includeInFullDPS="false" label="" mainActiveSkill="1" mainActiveSkillCalcs="1" set1="true" set2="true" set3="true">
+			<Skill enabled="true" id="2" includeInFullDPS="false" label="" mainActiveSkill="1" mainActiveSkillCalcs="1" set1="true" set2="true" set3="true">
 				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gems/SkillGemInfernalCry" level="16" nameSpec="Infernal Cry" quality="20" skillId="InfernalCryPlayer" statSetIndex="nil" statSetIndexCalcs="nil" variantId="InfernallCry"/>
 				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gems/SupportGemEchoingCry" level="1" nameSpec="Echoing Cry" quality="0" skillId="SupportEchoingCryPlayer" statSetIndex="nil" statSetIndexCalcs="nil" variantId="EchoingCrySupport"/>
 				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gem/SupportGemRagingCry" level="1" nameSpec="Raging Cry" quality="0" skillId="SupportRagingCryPlayer" statSetIndex="nil" statSetIndexCalcs="nil" variantId="RagingCrySupport"/>
 				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gems/SupportGemMagnifiedEffectTwo" level="1" nameSpec="Magnified Area II" quality="0" skillId="SupportMagnifiedAreaPlayerTwo" statSetIndex="nil" statSetIndexCalcs="nil" variantId="MagnifiedAreaSupportTwo"/>
 			</Skill>
-			<Skill enabled="true" includeInFullDPS="false" label="" mainActiveSkill="1" mainActiveSkillCalcs="1" set1="true" set2="true" set3="true">
+			<Skill enabled="true" id="3" includeInFullDPS="false" label="" mainActiveSkill="1" mainActiveSkillCalcs="1" set1="true" set2="true" set3="true">
 				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gems/SkillGemEternalRage" level="17" nameSpec="Eternal Rage" quality="0" skillId="EternalRagePlayer" statSetIndex="nil" statSetIndexCalcs="nil" variantId="EternalRage"/>
 				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gems/SupportGemPrecision" level="1" nameSpec="Precision I" quality="0" skillId="SupportPrecisionPlayer" statSetIndex="nil" statSetIndexCalcs="nil" variantId="PrecisionSupport"/>
 			</Skill>
 		</SkillSet>
 	</Skills>
 	<Tree activeSpec="1">
-		<Spec ascendClassId="1" ascendancyInternalId="Duelist1" campaignRewards="true" classId="3" classInternalId="3" masteryEffects="" nodes="97,151,750,1200,1276,2864,3446,4128,5710,6529,6952,7716,7721,8493,9163,9583,9638,10247,10362,10830,11037,11786,13075,13279,13437,14572,16168,16347,16725,17029,18157,19011,20827,20874,21286,21716,21762,24646,24736,24753,24880,25162,25374,25482,26092,26324,26798,27082,27108,27144,27296,27373,27726,27950,28175,28304,28370,28510,28982,29447,29558,30123,30141,30726,31903,32349,32416,32564,34210,34463,34566,34747,35265,35623,37258,37276,37484,37519,37612,37963,38501,39083,40121,40321,41147,41768,42350,44424,44952,45363,45394,45808,45824,45969,45992,46444,47316,47796,48006,48670,49657,49874,50042,50392,50986,51299,51561,51749,52373,52392,52442,52556,53405,53589,53719,54138,54232,54283,54811,55131,55478,55931,56910,57008,58528,59263,59589,59777,59779,59785,60598,60620,61409,61438,61441,61657,62034,62313,62386,62498,62640,63526,64284,64471,64489,64939" secondaryAscendClassId="nil" treeVersion="1_0">
+		<Spec ascendClassId="1" ascendancyInternalId="Duelist1" classId="3" classInternalId="3" masteryEffects="" nodes="97,151,750,1200,1276,2864,3446,4128,5710,6529,6952,7716,7721,8493,9163,9583,9638,10247,10362,10830,11037,11786,13075,13279,13437,14572,16168,16347,16725,17029,18157,19011,20827,20874,21286,21716,21762,24646,24736,24753,24880,25162,25374,25482,26092,26324,26798,27082,27108,27144,27296,27373,27726,27950,28175,28304,28370,28510,28982,29447,29558,30123,30141,30726,31903,32349,32416,32564,34210,34463,34566,34747,35265,35623,37258,37276,37484,37519,37612,37963,38501,39083,40121,40321,41147,41768,42350,44424,44952,45363,45394,45808,45824,45969,45992,46444,47316,47796,48006,48670,49657,49874,50042,50392,50986,51299,51561,51749,52373,52392,52442,52556,53405,53589,53719,54138,54232,54283,54811,55131,55478,55931,56910,57008,58528,59263,59589,59777,59779,59785,60598,60620,61409,61438,61441,61657,62034,62313,62386,62498,62640,63526,64284,64471,64489,64939" secondaryAscendClassId="nil" treeVersion="1_0">
 			<URL>
 				https://www.pathofexile.com/passive-skill-tree/AAAABgMBkABhAJcC7gSwBPwLMA12ECAWThmBGygeJB4pIS0jyyVvJaYoByh6Kk4rHS4KMxMz3zR9OOw_KD_bQVVChUbtSkNRW1GKUyZU1FUCYEZgoGCxYTBiSmMeY4pl7GbUaK5pymnkaghqoGrtbE5tLm4PbpBu0m9ecTZzB3N2dat1vXgGfJ9-XX6gfzSFooafhwaHu4nBiyeRipGckmySj5LslEuWZZirnLmdgaC7oyilbq2Ir5ixM7FSsvCzALORs6i1bLjUurS7hr4ewfnC0sN6xNjIY8lpyiXMlcyozNrNTNCd0VXR19N609jUC9Yb11vYttp73k7esOSg53_oxemB6YPpiey27Mzv4e_-8AHw2fJS82n0IvSw-Cb7HPvX--n9qwAA
 			</URL>

@@ -27,6 +27,7 @@
 		<PlayerStat stat="LifePerSecondCost" value="0"/>
 		<PlayerStat stat="LifePercentPerSecondCost" value="0"/>
 		<PlayerStat stat="ESCost" value="0"/>
+		<PlayerStat stat="ESPercentCost" value="0"/>
 		<PlayerStat stat="ESPerSecondCost" value="0"/>
 		<PlayerStat stat="ESPercentPerSecondCost" value="0"/>
 		<PlayerStat stat="WardCost" value="0"/>
@@ -41,7 +42,7 @@
 		<PlayerStat stat="ReqInt" value="67"/>
 		<PlayerStat stat="Devotion" value="0"/>
 		<PlayerStat stat="Tribute" value="0"/>
-		<PlayerStat stat="TotalEHP" value="6386.9905077629"/>
+		<PlayerStat stat="TotalEHP" value="6507.4849180817"/>
 		<PlayerStat stat="PhysicalMaximumHitTaken" value="2903"/>
 		<PlayerStat stat="LightningMaximumHitTaken" value="10368"/>
 		<PlayerStat stat="FireMaximumHitTaken" value="9677"/>
@@ -79,6 +80,7 @@
 		<PlayerStat stat="EnergyShieldLeechDuration" value="1"/>
 		<PlayerStat stat="Ward" value="62"/>
 		<PlayerStat stat="WardRegenRecovery" value="3.1"/>
+		<PlayerStat stat="CurrentDarkness" value="37"/>
 		<PlayerStat stat="RageRegenRecovery" value="0"/>
 		<PlayerStat stat="Evasion" value="2433"/>
 		<PlayerStat stat="Spec:EvasionInc" value="117"/>
@@ -157,6 +159,7 @@
 		<Section collapsed="true" id="Flasks" subsection="ManaFlasks"/>
 		<Section collapsed="true" id="Flasks" subsection="Charms"/>
 		<Section collapsed="true" id="Rage" subsection="Rage"/>
+		<Section collapsed="true" id="Darkness" subsection="Darkness"/>
 		<Section collapsed="true" id="Charges" subsection="Charges"/>
 		<Section collapsed="true" id="Charges" subsection="Endurance"/>
 		<Section collapsed="true" id="Charges" subsection="Frenzy"/>
@@ -183,15 +186,6 @@
 			<Input boolean="true" name="conditionEnemyIgnited"/>
 			<Input name="multiplierNearbyEnemies" number="1"/>
 			<Input name="multiplierNearbyRareOrUniqueEnemies" number="1"/>
-			<Input boolean="false" name="questAct 1ClearfellBeira"/>
-			<Input boolean="false" name="questAct 1FreythornKing In The Mists"/>
-			<Input boolean="false" name="questAct 1Ogham ManorCandlemass"/>
-			<Input boolean="false" name="questAct 2Spires of DesharSisters of Garukhan Shrine"/>
-			<Input boolean="false" name="questAct 3Azak BogIgnagduk"/>
-			<Input boolean="false" name="questAct 3Jiquani&apos;s MachinariumBlackjaw"/>
-			<Input boolean="false" name="questAct 4Eye of HinekoraSilent Hall"/>
-			<Input boolean="false" name="questInterlude 2Khari CrossingMolten Shrine"/>
-			<Input boolean="false" name="questInterlude 3Kriar VillageLythara"/>
 			<Placeholder name="ChillStacks" number="1"/>
 			<Placeholder name="ScorchStacks" number="1"/>
 			<Placeholder name="ShockStacks" number="1"/>
@@ -219,10 +213,16 @@
 			<Placeholder name="enemyLightningResist" number="50"/>
 			<Placeholder name="enemyPhysicalDamage" number="965"/>
 			<Placeholder name="enemySpeed" number="700"/>
+			<Placeholder name="energyShieldHeldPercent" number="100"/>
+			<Placeholder name="lifeHeldPercent" number="100"/>
+			<Placeholder name="manaHeldPercent" number="100"/>
 			<Placeholder name="monsterPower" number="20"/>
 			<Placeholder name="multiplierCurrentEnergyShield" number="100"/>
+			<Placeholder name="multiplierDarkWhisper" number="10"/>
 			<Placeholder name="multiplierDifferentAmmoFired" number="1"/>
 			<Placeholder name="multiplierDifferentGrenadeFired" number="1"/>
+			<Placeholder name="multiplierLeviathanScale" number="10"/>
+			<Placeholder name="multiplierSacrificialFlame" number="3"/>
 			<Placeholder name="multiplierStunnedRecently" number="1"/>
 			<Placeholder name="multiplierWarcryUsedRecently" number="1"/>
 			<Placeholder name="multiplierWitheredStackCountSelf" number="10"/>
@@ -378,6 +378,7 @@ Implicits: 1
 Used when you kill a Rare or Unique enemy
 Also grants 233 Guard
 27% increased maximum Charges
+			<ModRange id="3" range="0.5"/>
 			<ModRange id="4" range="0.5"/>
 		</Item>
 		<Item id="9">
@@ -581,6 +582,9 @@ Implicits: 3
 			<Slot active="true" itemId="3" itemPbURL="" name="Charm 1"/>
 			<Slot active="true" itemId="9" itemPbURL="" name="Charm 2"/>
 			<Slot active="true" itemId="8" itemPbURL="" name="Charm 3"/>
+			<Slot itemId="0" itemPbURL="" name="Charm 4"/>
+			<Slot itemId="0" itemPbURL="" name="Charm 5"/>
+			<Slot itemId="0" itemPbURL="" name="Charm 6"/>
 			<Slot active="true" itemId="6" itemPbURL="" name="Flask 1"/>
 			<Slot active="true" itemId="4" itemPbURL="" name="Flask 2"/>
 			<Slot itemId="0" itemPbURL="" name="Arm 1"/>
@@ -602,15 +606,15 @@ Implicits: 3
 		
 	</Notes>
 	<Party ShowAdvanceTools="false" append="false" destination="All"/>
-	<Skills activeSkillSet="1" defaultGemLevel="normalMaximum" defaultGemQuality="0" showLegacyGems="false" showSupportGemTypes="ALL" sortGemsByDPS="true" sortGemsByDPSField="CombinedDPS">
+	<Skills activeSkillSet="1" defaultGemLevel="normalMaximum" defaultGemQuality="0" lastSocketGroupId="1" showLegacyGems="false" showSupportGemTypes="ALL" sortGemsByDPS="true" sortGemsByDPSField="CombinedDPS">
 		<SkillSet id="1">
-			<Skill enabled="true" includeInFullDPS="nil" label="" mainActiveSkill="1" mainActiveSkillCalcs="1" set1="true" set2="false" set3="false" slot="Weapon 1" source="Default Attack">
+			<Skill enabled="true" id="1" includeInFullDPS="nil" label="" mainActiveSkill="1" mainActiveSkillCalcs="1" set1="true" set2="false" set3="false" slot="Weapon 1" source="Default Attack">
 				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gem/SkillGemPlayerDefaultDagger" level="17" nameSpec="Dagger Stab" quality="0" skillId="MeleeDaggerPlayer" variantId="PlayerDefaultDagger"/>
 			</Skill>
 		</SkillSet>
 	</Skills>
 	<Tree activeSpec="1">
-		<Spec ascendClassId="1" ascendancyInternalId="Shadow1" campaignRewards="true" classId="4" classInternalId="4" masteryEffects="" nodes="162,535,1053,1420,1801,2802,4346,4519,5162,5207,7054,7207,7294,7576,10364,11252,11604,12253,12398,12799,12925,13724,13890,15829,16387,16705,17088,19206,20677,20916,21336,21746,24647,24958,25070,25809,25971,26034,27513,27910,27955,29408,30634,31288,31765,31840,31888,32183,32545,32701,33463,33866,34233,34300,34324,34621,34814,36479,36778,36931,37026,37250,37691,38676,39307,39911,41017,41877,42750,42805,42857,43404,43691,43877,44683,44914,45012,46146,46442,46782,47009,47569,49159,49220,49996,50635,51477,51522,51741,53065,53150,53698,53938,56045,56453,56493,56838,57821,60184,61196,62984,63064,63084,63365,64462" secondaryAscendClassId="nil" treeVersion="1_0">
+		<Spec ascendClassId="1" ascendancyInternalId="Shadow1" classId="4" classInternalId="4" masteryEffects="" nodes="162,535,1053,1420,1801,2802,4346,4519,5162,5207,7054,7207,7294,7576,10364,11252,11604,12253,12398,12799,12925,13724,13890,15829,16387,16705,17088,19206,20677,20916,21336,21746,24647,24958,25070,25809,25971,26034,27513,27910,27955,29408,30634,31288,31765,31840,31888,32183,32545,32701,33463,33866,34233,34300,34324,34621,34814,36479,36778,36931,37026,37250,37691,38676,39307,39911,41017,41877,42750,42805,42857,43404,43691,43877,44683,44914,45012,46146,46442,46782,47009,47569,49159,49220,49996,50635,51477,51522,51741,53065,53150,53698,53938,56045,56453,56493,56838,57821,60184,61196,62984,63064,63084,63365,64462" secondaryAscendClassId="nil" treeVersion="1_0">
 			<URL>
 				https://www.pathofexile.com/passive-skill-tree/AAAABgQBZwCiAhcEHQWMBwkK8hD6EacUVxuOHCccfh2YKHwr9C1UL90wbjH_Mn01nDZCPdVAA0FBQsBLBlDFUbRTWFTyYEdhfmHuZNFlc2Wya3ltBm0zcuB3qno4fBV8YHyQfbd_IX-9greESoW5hfyGFIc9h_6Of4-qkEOQopGCkzuXFJmLm-egOaOVpv6nNadpqYyqq6tlr3Kv1LRCtWq2vrehudHAB8BEw0zFy8kVyULKHc9Jz57RwtKy2u3chdyt3gbh3esY7wz2CPZY9mz3hfvOAAA=
 			</URL>

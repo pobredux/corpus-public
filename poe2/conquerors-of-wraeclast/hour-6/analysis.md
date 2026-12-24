@@ -1,37 +1,39 @@
 # Corpus analysis
 
-543 usable stages, 542 of them endgame or ladder.
+540 usable stages, 539 of them endgame or ladder.
 
 ## Typical stats with full gear (median, 25th–75th percentile)
 
 | Group | Stages | Life | ES | EHP | Combined DPS | Chaos res | Elemental capped |
 |---|---|---|---|---|---|---|---|
-| HC, level 1-59 | 124 | 715 (562–924) | 88 (22–199) | 903 (588–1,285) | 266 (14–1,272) | 0 (0–8) | 0% |
-| SC, level 1-59 | 277 | 942 (773–1,078) | 69 (28–151) | 1,068 (810–1,335) | 1,253 (350–4,411) | 0 (0–7) | 0% |
-| SC, level 60-79 | 8 | 1,027 (933–1,185) | 21 (0–80) | 1,378 (1,005–1,557) | 10,775 (5,208–12,076) | 0 (0–10) | 0% |
-| SSF, level 1-59 | 133 | 798 (625–935) | 69 (15–159) | 891 (655–1,194) | 521 (57–1,568) | 0 (0–5) | 0% |
+| HC, level 1-59 | 124 | 715 (562–924) | 88 (22–199) | 935 (593–1,300) | 308 (57–1,359) | 0 (0–8) | 0% |
+| SC, level 1-59 | 275 | 942 (775–1,078) | 72 (28–151) | 1,088 (821–1,376) | 1,412 (415–5,044) | 0 (0–7) | 0% |
+| SC, level 60-79 | 8 | 1,027 (933–1,185) | 21 (0–80) | 1,378 (1,005–1,599) | 11,601 (6,821–13,610) | 0 (0–10) | 0% |
+| SSF, level 1-59 | 132 | 798 (620–935) | 69 (15–159) | 925 (655–1,215) | 530 (110–1,761) | 0 (0–5) | 0% |
 | SSF, level 60-79 | 1 | 1,181 (1,181–1,181) | 55 (55–55) | 1,267 (1,267–1,267) | 5,093 (5,093–5,093) | 0 (0–0) | 0% |
-| all, level 1-59 | 534 | 859 (647–1,010) | 73 (24–171) | 980 (704–1,280) | 679 (123–2,680) | 0 (0–7) | 0% |
-| all, level 60-79 | 9 | 1,104 (934–1,185) | 55 (19–80) | 1,378 (1,267–1,557) | 10,775 (5,208–12,076) | 0 (0–10) | 0% |
+| all, level 1-59 | 531 | 863 (647–1,011) | 76 (25–173) | 1,007 (712–1,321) | 764 (164–3,016) | 0 (0–7) | 0% |
+| all, level 60-79 | 9 | 1,104 (934–1,185) | 55 (19–80) | 1,378 (1,267–1,599) | 11,601 (6,821–13,610) | 0 (0–10) | 0% |
 
 ## Review findings on ladder characters
 
-How often the Optimise review flags real ladder builds (543 characters). A rule that fires on most of them is worth a second look.
+How often the Optimise review flags real ladder builds (540 characters). A rule that fires on most of them is worth a second look.
 
 | Area | Share of ladder builds |
 |---|---|
 | resistances | 100% |
+| enemy | 99.8% |
+| pob warning | 92.6% |
 | spirit | 85.6% |
-| pob warning | 82.7% |
-| passive points | 70.5% |
-| charms | 66.5% |
-| movement | 57.5% |
-| ascendancy | 49% |
-| gear | 28.9% |
-| requirements | 12.5% |
-| supports | 10.5% |
+| charms | 66.7% |
+| movement | 57.2% |
+| ascendancy | 48.9% |
+| gear | 29.1% |
+| passive points | 14.8% |
+| requirements | 12% |
+| supports | 10.6% |
 | buttons | 4.6% |
 | survivability | 1.3% |
+| interactions | 0.7% |
 
 ## Ascendancies
 
@@ -43,7 +45,7 @@ Most taken notables and keystones: Concussive Attack 100%, Killer Instinct 93.8%
 
 ### Amazon (13 endgame/ladder stages)
 
-Main skills: Ice Shot 23.1%, Permafrost Bolts 15.4%, Fragmentation Rounds 15.4%, Herald of Thunder 7.7%, Poisonburst Arrow 7.7%, Explosive Spear 7.7%, Lightning Spear 7.7%, Stormblast Bolts 7.7%
+Main skills: Ice Shot 23.1%, Permafrost Bolts 15.4%, Fragmentation Rounds 15.4%, Sword Slash 7.7%, Poisonburst Arrow 7.7%, Explosive Spear 7.7%, Lightning Spear 7.7%, Stormblast Bolts 7.7%
 
 Most taken notables and keystones: Honed Instincts 84.6%, Maiming Strike 69.2%, Catalysis 69.2%, Clean Shot 61.5%, Acceleration 61.5%, Primal Sundering 61.5%, Blinding Strike 53.8%, Harness the Elements 53.8%, Coming Calamity 46.2%, Deep Freeze 30.8%, Piercing Ice 30.8%, Agile Succession 30.8%
 
@@ -83,11 +85,11 @@ Main skills: Bonestorm 31.3%, Maul 18.8%, Essence Drain 12.5%, Skeletal Arsonist
 
 Most taken notables and keystones: Relentless Vindicator 81.3%, Bolstering Presence 75%, Lasting Incantations 50%, Wasting Casts 43.8%, Radial Force 37.5%, Cruel Fate 31.3%, Personal Touch 31.3%, Viciousness 31.3%, Devoted Protector 25%, Bestial Rage 18.8%, Grounded in the Earth 12.5%, Practiced Signs 12.5%
 
-### Duelist (unascended) (14 endgame/ladder stages)
+### Duelist (unascended) (12 endgame/ladder stages)
 
-Main skills: Permafrost Bolts 21.4%, Parry 21.4%, Frost Bomb 7.1%, Shield Wall 7.1%, Herald of Thunder 7.1%, Explosive Shot 7.1%, Maul 7.1%, Dagger Stab 7.1%
+Main skills: Permafrost Bolts 25%, Sword Slash 16.7%, Parry 16.7%, Frost Bomb 8.3%, Shield Wall 8.3%, Explosive Shot 8.3%, Maul 8.3%, Dagger Stab 8.3%
 
-Most taken notables and keystones: Remorseless 92.9%, Ricochet 71.4%, Overwhelm 64.3%, Colossal Weapon 42.9%, Forces of Nature 28.6%, Adrenaline Rush 28.6%, Finality 21.4%, Rapid Reload 21.4%, Emboldened Avatar 21.4%, Devastation 21.4%, Flash Storm 14.3%, Heavy Weaponry 14.3%
+Most taken notables and keystones: Remorseless 91.7%, Ricochet 66.7%, Overwhelm 58.3%, Colossal Weapon 41.7%, Forces of Nature 33.3%, Adrenaline Rush 33.3%, Rapid Reload 25%, Emboldened Avatar 25%, Flash Storm 16.7%, Battle-hardened 16.7%, Blade Flurry 16.7%, Feel no Pain 16.7%
 
 ### Gemling Legionnaire (14 endgame/ladder stages)
 
@@ -109,7 +111,7 @@ Most taken notables and keystones: Raw Power 100%, Potent Incantation 56.3%, Pra
 
 ### Infiltrator (16 endgame/ladder stages)
 
-Main skills: Dagger Stab 50%, Herald of Ice 31.3%, Storm Wave 6.3%, Herald of Ash 6.3%, Pounce 6.3%
+Main skills: Dagger Stab 87.5%, Storm Wave 6.3%, Pounce 6.3%
 
 Most taken notables and keystones: Flow Like Water 100%, Killer Instinct 100%, Concussive Attack 93.8%, Catalytic Trigger 93.8%, Engineering Enigma 93.8%, Essence of the Storm 87.5%, Clever Construction 87.5%, Specialty Sapper 87.5%, Dizzying Sweep 81.3%, Flow State 75%, Devastating Devices 75%, Frantic Reach 75%
 
@@ -121,7 +123,7 @@ Most taken notables and keystones: Concussive Attack 100%, Flow Like Water 100%,
 
 ### Knight (14 endgame/ladder stages)
 
-Main skills: Pounce 28.6%, Sword Slash 21.4%, Dagger Stab 14.3%, Permafrost Bolts 7.1%, Parry 7.1%, Radiance 7.1%, Herald of Ash 7.1%, Fragmentation Rounds 7.1%
+Main skills: Pounce 28.6%, Sword Slash 21.4%, Dagger Stab 14.3%, Permafrost Bolts 7.1%, Parry 7.1%, Radiance 7.1%, Raise Shield 7.1%, Fragmentation Rounds 7.1%
 
 Most taken notables and keystones: Remorseless 100%, Overwhelm 85.7%, Ricochet 78.6%, Colossal Weapon 78.6%, Ripping Blade 50%, Spirit of Daresso 42.9%, Battle Dance 42.9%, Heavy Weaponry 35.7%, Devastation 35.7%, Authority 35.7%, Heavy Blade 35.7%, Perpetual Motion 35.7%
 
@@ -133,13 +135,13 @@ Most taken notables and keystones: Raw Power 87.5%, Practiced Signs 75%, Lingeri
 
 ### Martial Artist (16 endgame/ladder stages)
 
-Main skills: Oil Barrage 31.3%, Hollow Form 12.5%, Glacial Cascade 12.5%, Falling Thunder 6.3%, Ice Shot 6.3%, Permafrost Bolts 6.3%, Raise Shield 6.3%, Devour 6.3%
+Main skills: Oil Barrage 31.3%, Raise Shield 18.8%, Glacial Cascade 12.5%, Falling Thunder 6.3%, Ice Shot 6.3%, Permafrost Bolts 6.3%, Devour 6.3%, Storm Wave 6.3%
 
 Most taken notables and keystones: Blinding Strike 100%, Concussive Attack 100%, Flow Like Water 100%, Flow State 93.8%, Killer Instinct 93.8%, Tenfold Attacks 81.3%, Agile Succession 81.3%, Dizzying Sweep 68.8%, Harness the Elements 62.5%, Mindful Awareness 62.5%, Step Like Mist 62.5%, Essence of the Mountain 56.3%
 
 ### Master at Arms (13 endgame/ladder stages)
 
-Main skills: Fragmentation Rounds 38.5%, Pounce 15.4%, Herald of Ash 7.7%, Stormblast Bolts 7.7%, Ice Shot 7.7%, Oil Barrage 7.7%, Herald of Blood 7.7%, Boneshatter 7.7%
+Main skills: Fragmentation Rounds 38.5%, Pounce 15.4%, Sword Slash 15.4%, Stormblast Bolts 7.7%, Ice Shot 7.7%, Oil Barrage 7.7%, Boneshatter 7.7%
 
 Most taken notables and keystones: Remorseless 92.3%, Overwhelm 69.2%, Colossal Weapon 53.8%, Reusable Ammunition 46.2%, Heavy Ammunition 46.2%, Full Salvo 46.2%, Ricochet 38.5%, Curved Weapon 38.5%, Forces of Nature 38.5%, Careful Aim 38.5%, Fearful Paralysis 38.5%, Spirit of Daresso 30.8%
 
@@ -161,11 +163,11 @@ Main skills: Oil Barrage 43.8%, Bonestorm 25%, Essence Drain 12.5%, Ember Fusill
 
 Most taken notables and keystones: Relentless Vindicator 100%, Bolstering Presence 100%, Lasting Incantations 93.8%, Comradery 56.3%, Piercing Claw 43.8%, Cruel Fate 43.8%, Grounded in the Earth 43.8%, Electrifying Nature 43.8%, Swift Claw 43.8%, Innate Rune 43.8%, Impact Force 43.8%, Wasting Casts 43.8%
 
-### Pathfinder (16 endgame/ladder stages)
+### Pathfinder (15 endgame/ladder stages)
 
-Main skills: Explosive Concoction 56.3%, Poisonburst Arrow 12.5%, Shattering Concoction 6.3%, Herald of Thunder 6.3%, Lightning Arrow 6.3%, Ice Shot 6.3%, Permafrost Bolts 6.3%
+Main skills: Explosive Concoction 60%, Poisonburst Arrow 13.3%, Shattering Concoction 6.7%, Lightning Arrow 6.7%, Ice Shot 6.7%, Permafrost Bolts 6.7%
 
-Most taken notables and keystones: Honed Instincts 87.5%, Catalysis 75%, Harness the Elements 68.8%, Clean Shot 62.5%, Primal Sundering 62.5%, Maiming Strike 56.3%, Blinding Strike 37.5%, Concussive Attack 37.5%, Vile Wounds 37.5%, Escape Velocity 31.3%, Dizzying Sweep 31.3%, Killer Instinct 25%
+Most taken notables and keystones: Honed Instincts 86.7%, Catalysis 73.3%, Harness the Elements 66.7%, Clean Shot 66.7%, Primal Sundering 60%, Maiming Strike 53.3%, Vile Wounds 40%, Escape Velocity 33.3%, Blinding Strike 33.3%, Dizzying Sweep 33.3%, Concussive Attack 33.3%, Killer Instinct 26.7%
 
 ### Ranger (unascended) (16 endgame/ladder stages)
 
@@ -175,13 +177,13 @@ Most taken notables and keystones: Honed Instincts 100%, Clean Shot 93.8%, Prima
 
 ### Ritualist (12 endgame/ladder stages)
 
-Main skills: Ice Shot 16.7%, Dagger Stab 8.3%, Permafrost Bolts 8.3%, Spear Stab 8.3%, Tempest Flurry 8.3%, Parry 8.3%, Radiance 8.3%, Explosive Spear 8.3%
+Main skills: Ice Shot 16.7%, Parry 16.7%, Dagger Stab 8.3%, Permafrost Bolts 8.3%, Spear Stab 8.3%, Tempest Flurry 8.3%, Explosive Spear 8.3%, Rake 8.3%
 
 Most taken notables and keystones: Honed Instincts 83.3%, Clean Shot 58.3%, Harness the Elements 41.7%, Primal Sundering 33.3%, Catalysis 25%, Maiming Strike 25%, The Noble Wolf 16.7%, Coming Calamity 16.7%, Agile Succession 16.7%, Marked for Sickness 16.7%, Jewel Socket 16.7%, Colossal Weapon 16.7%
 
 ### Shadow (unascended) (12 endgame/ladder stages)
 
-Main skills: Herald of Ice 33.3%, Permafrost Bolts 8.3%, Stormblast Bolts 8.3%, Thunderstorm 8.3%, Fragmentation Rounds 8.3%, Storm Wave 8.3%, Pounce 8.3%, Dagger Stab 8.3%
+Main skills: Dagger Stab 41.7%, Permafrost Bolts 8.3%, Stormblast Bolts 8.3%, Thunderstorm 8.3%, Fragmentation Rounds 8.3%, Storm Wave 8.3%, Pounce 8.3%, Ice Shot 8.3%
 
 Most taken notables and keystones: Flow Like Water 100%, Concussive Attack 91.7%, Essence of the Storm 75%, Killer Instinct 75%, Flow State 58.3%, Dizzying Sweep 41.7%, Tenfold Attacks 33.3%, Step Like Mist 33.3%, Catalytic Trigger 33.3%, Engineering Enigma 33.3%, Specialty Sapper 25%, Mystic Stance 25%
 
@@ -223,7 +225,7 @@ Most taken notables and keystones: Ricochet 93.8%, Remorseless 93.8%, Overwhelm 
 
 ### Titan (15 endgame/ladder stages)
 
-Main skills: Oil Barrage 33.3%, Rampage 20%, Supercharged Slam 13.3%, Dagger Stab 13.3%, Herald of Ash 6.7%, Earthshatter 6.7%, Sunder 6.7%
+Main skills: Oil Barrage 33.3%, Rampage 20%, Dagger Stab 20%, Supercharged Slam 13.3%, Earthshatter 6.7%, Sunder 6.7%
 
 Most taken notables and keystones: Brutal 86.7%, Smash 86.7%, Singular Purpose 80%, Crushing Verdict 73.3%, Blood Rush 66.7%, Sturdy Metal 60%, Beef 46.7%, Impact Force 46.7%, Primal Rage 40%, Shockwaves 40%, Devastation 40%, Burning Strikes 33.3%
 
@@ -235,7 +237,7 @@ Most taken notables and keystones: Brutal 100%, Blood Rush 100%, Smash 100%, Cru
 
 ### Warrior (unascended) (13 endgame/ladder stages)
 
-Main skills: Shield Wall 38.5%, Maul 7.7%, Armour Breaker 7.7%, Dagger Stab 7.7%, Earthquake 7.7%, Herald of Ash 7.7%, Perfect Strike 7.7%, Boneshatter 7.7%
+Main skills: Shield Wall 38.5%, Dagger Stab 15.4%, Maul 7.7%, Armour Breaker 7.7%, Earthquake 7.7%, Perfect Strike 7.7%, Boneshatter 7.7%, Pounce 7.7%
 
 Most taken notables and keystones: Brutal 100%, Smash 92.3%, Reverberating Impact 76.9%, Blood Rush 69.2%, Singular Purpose 53.8%, Beef 53.8%, Crushing Verdict 46.2%, Sturdy Metal 46.2%, Burning Strikes 30.8%, Relentless 30.8%, Bolstering Yell 30.8%, Devastation 30.8%
 
