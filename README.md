@@ -99,6 +99,12 @@ jq -r '.builds[] | select(.ascendancy == "Lich" and (.flags | length) == 0 and .
 | `duplicateOf` | `id` of an identical build in the same snapshot, or `null` |
 | `nearDuplicateOf` | `id` of an almost identical build in the same snapshot, or `null` |
 
+## Maintenance
+
+This repository is an anonymised copy of the private test corpus used by PoB Redux, published as a courtesy
+for other tool developers. Snapshots land when PoB Redux needs them, on no fixed schedule. Issues and pull
+requests are not accepted; the format and contents stay tied to PoB Redux's own test corpus.
+
 ## License
 
 Released under [CC BY 4.0](LICENSE). You may use, share and adapt this dataset for any purpose if you credit
