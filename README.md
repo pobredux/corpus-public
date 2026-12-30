@@ -1,10 +1,10 @@
 # PoB Redux build corpus
 
-[![Builds: 6,324](https://img.shields.io/badge/builds-6%2C324-2a2a30?style=flat-square)](manifest.json)
-[![Snapshots: 14](https://img.shields.io/badge/snapshots-14-2a2a30?style=flat-square)](manifest.json)
+[![Builds: 6,821](https://img.shields.io/badge/builds-6%2C821-2a2a30?style=flat-square)](manifest.json)
+[![Snapshots: 15](https://img.shields.io/badge/snapshots-15-2a2a30?style=flat-square)](manifest.json)
 [![License: CC BY 4.0](https://img.shields.io/badge/license-CC%20BY%204.0-2a2a30?style=flat-square)](LICENSE)
 
-6,324 Path of Building builds sampled from the Path of Exile 2 and Path of Exile 1 league ladders.
+6,821 Path of Building builds sampled from the Path of Exile 2 and Path of Exile 1 league ladders.
 [PoB Redux](https://github.com/pobredux/pob-redux) tests its calculation engine and optimisers against these
 characters.
 
@@ -19,14 +19,14 @@ counts.
 
 | Game | League | Snapshots | Builds | Usable |
 |---|---|---|---:|---:|
-| Path of Exile 2 | Conquerors of Wraeclast | [`hour-6`](poe2/conquerors-of-wraeclast/hour-6/analysis.md), [`hour-12`](poe2/conquerors-of-wraeclast/hour-12/analysis.md), [`hour-18`](poe2/conquerors-of-wraeclast/hour-18/analysis.md), [`day-1`](poe2/conquerors-of-wraeclast/day-1/analysis.md), [`day-2`](poe2/conquerors-of-wraeclast/day-2/analysis.md), [`day-3`](poe2/conquerors-of-wraeclast/day-3/analysis.md), [`2026-12-23`](poe2/conquerors-of-wraeclast/2026-12-23/analysis.md) | 3,887 | 3,740 |
+| Path of Exile 2 | Conquerors of Wraeclast | [`hour-6`](poe2/conquerors-of-wraeclast/hour-6/analysis.md), [`hour-12`](poe2/conquerors-of-wraeclast/hour-12/analysis.md), [`hour-18`](poe2/conquerors-of-wraeclast/hour-18/analysis.md), [`day-1`](poe2/conquerors-of-wraeclast/day-1/analysis.md), [`day-2`](poe2/conquerors-of-wraeclast/day-2/analysis.md), [`day-3`](poe2/conquerors-of-wraeclast/day-3/analysis.md), [`2026-12-23`](poe2/conquerors-of-wraeclast/2026-12-23/analysis.md), [`2026-12-27`](poe2/conquerors-of-wraeclast/2026-12-27/analysis.md) | 4,384 | 4,231 |
 | Path of Exile 2 | Forbidden Rites | [`day-1`](poe2/forbidden-rites/day-1/analysis.md), [`week-1`](poe2/forbidden-rites/week-1/analysis.md), [`2026-09-17`](poe2/forbidden-rites/2026-09-17/analysis.md) | 1,093 | 1,078 |
 | Path of Exile 1 | Covens | [`day-1`](poe1/covens/day-1/analysis.md), [`day-2`](poe1/covens/day-2/analysis.md), [`2026-11-25`](poe1/covens/2026-11-25/analysis.md) | 1,008 | 996 |
 | Path of Exile 1 | Allflame | [`2026-09-27`](poe1/allflame/2026-09-27/analysis.md) | 336 | 327 |
 
 A snapshot holds the top ladder characters of every ascendancy at one moment in the league. Relative names
 (`hour-6`, `day-1`, `week-1`) come from poe.ninja's time machine; dated names (`2026-12-23`) are live ladder
-pulls from that day.
+pulls started that day.
 
 ## Sampling
 
